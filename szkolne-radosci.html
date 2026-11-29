@@ -136,6 +136,7 @@ h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-h
       <button data-mode="test" class="exam">📝 Sprawdzian</button>
       <button data-mode="pojecia">🧠 Pojęcia</button>
       <button data-mode="teksty">📖 Teksty</button>
+      <button data-mode="slowa">🔤 Słowniczek</button>
       <button data-mode="rzecz">🧩 Rzeczownik</button>
       <button data-mode="przyp">🎭 Przypadki</button>
       <button data-mode="pis">✍️ Wielka litera i „ ”</button>
@@ -192,6 +193,9 @@ h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-h
     <div class="card"><div class="h">🗒️ Dobra notatka</div>
       <div>Zawiera <b>najważniejsze informacje</b> do zapamiętania. Jest krótka, zwięzła, zrozumiała, czytelna i uporządkowana.</div>
       <div>Formy: <b>tekst</b>, <b>punkty</b>, <b>tabela</b>, <b>schemat</b>, <b>rysnotka</b> (tekst + rysunki).</div></div>
+
+    <h2>Słowniczek</h2>
+    <div class="card" id="words"></div>
 
     <h2>Ludzie książki</h2>
     <div class="card" id="jobs"></div>
@@ -454,6 +458,103 @@ h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-h
     ["Czesław Janczarski, „Powitanie”", "dzieci żegnają lato i witają szkołę"]
   ];
 
+
+  // ===== more from the chapter: vocabulary boxes, extra texts, notes, names =====
+  const SLOWA = mc("Słowniczek", [
+    ["Co znaczy, że ktoś jest *dociekliwy*?", "zadaje dużo pytań i chce dowiedzieć się więcej", "szybko się obraża|jest bardzo leniwy|zawsze się spóźnia", "Dociekliwy to ktoś, kto pyta, szuka odpowiedzi i chce wiedzieć więcej.", "🕵️"],
+    ["Co znaczy powiedzenie *Kto pyta, nie błądzi*?", "warto pytać, bo dzięki temu lepiej rozumiemy i unikamy pomyłek", "nie wolno zadawać pytań|kto pyta, ten się gubi|trzeba zawsze milczeć", "Gdy pytasz, uczysz się i nie popełniasz błędów.", "❓"],
+    ["Co to jest *broszura*?", "mała książeczka lub zeszyt z informacjami na jakiś temat", "duży plakat|list do dyrektora|gra planszowa", "Grupa Petera miała przygotować broszurę o transporcie.", "📒"],
+    ["Co znaczy, że ktoś zachowuje się *autorytarnie*?", "narzuca innym swoje zdanie i decyduje bez pytania ich", "pomaga wszystkim po równo|jest bardzo nieśmiały|ciągle żartuje", "Tak zachowywała się Sheila w „Opowieściach czwartoklasisty”.", "👑"],
+    ["Co to jest *ekscytacja*?", "ożywienie, poruszenie, wielka radość", "smutek i zmęczenie|nuda|strach przed ciemnością", "Figgrotten wpadała w ekscytację na lekcji o dinozaurach.", "🤩"],
+    ["Co znaczy *na wskroś absurdalne*?", "zupełnie bez sensu", "bardzo mądre|trochę śmieszne|całkiem prawdziwe", "Np. piknik na plaży w środku zimy jest na wskroś absurdalny.", "🤪"],
+    ["Co znaczy słowo *srogi*?", "surowy", "wesoły|łagodny|zabawny", "Tata miał srogiego nauczyciela historii, który na nich krzyczał.", "😠"],
+    ["Kto to jest *korepetytor*?", "prywatny nauczyciel", "dyrektor szkoły|kolega z ławki|bibliotekarz", "Dzieci z zamożnych rodzin dawniej uczyły się w domu z korepetytorami.", "👨‍🏫"],
+    ["Co to jest *ekstrawagancja*?", "dziwne zachowanie, inne niż przyjęte zwyczaje", "zwykła codzienna czynność|ćwiczenie z ortografii|rodzaj kufra", "Tomek z „Upiora w szkole” nie chciał żadnej ekstrawagancji.", "🎩"],
+    ["Co znaczy *bajerancki*?", "efektowny, robiący wrażenie", "brzydki i zniszczony|bardzo tani|nudny", "Nowa uczennica miała bajerancki kuferek z zapięciem w kształcie smoka.", "✨"],
+    ["Co to są *ameba* i *pantofelek*?", "bardzo małe organizmy żyjące w wodzie", "rodzaje butów|ptaki|nazwy przypadków", "Widać je tylko pod mikroskopem. Mieszko nie lubił się o nich uczyć.", "🔬"],
+    ["Co znaczy *mieć muchy w nosie*?", "być w złym humorze", "być przeziębionym|mieć dobre przeczucie|być bardzo zmęczonym", "To związek wyrazowy z rzeczownikiem „nos” (miejscownik: w nosie).", "😤"],
+    ["Co znaczy *mieć nosa*?", "mieć dobre przeczucie", "być w złym humorze|być bardzo zmęczonym|grymasić", "Ktoś, kto „ma nosa”, dobrze coś przewiduje.", "👃"],
+    ["Co znaczy *padać na nos*?", "być bardzo zmęczonym", "przewrócić się na lodzie|mieć przeczucie|być złym", "Po całym dniu można padać na nos ze zmęczenia.", "😴"],
+    ["Co znaczy *kręcić nosem*?", "grymasić, okazywać niezadowolenie", "kichać|wąchać kwiaty|cieszyć się", "Kręcimy nosem, gdy coś nam się nie podoba.", "🙄"],
+    ["Co to jest *kałamarz*?", "naczynie z atramentem do maczania pióra", "rodzaj tornistra|stara tablica|zeszyt", "W szkole sprzed stu lat na ławkach stały kałamarze.", "🖋️"],
+    ["Co to jest *kajet*?", "dawne słowo na zeszyt", "dawna kreda|dawny mundurek|dawny dzwonek", "Uczniowie sprzed stu lat zapisywali wszystko w kajetach.", "📓"],
+    ["Czego uczyli się uczniowie na lekcjach *kaligrafii*?", "pięknego pisania", "liczenia|śpiewania|gimnastyki", "Kaligrafia to sztuka pięknego, starannego pisania.", "✒️"],
+    ["Co to jest *e-book*?", "książka w pliku do czytania na czytniku, tablecie lub komputerze", "książka do słuchania|gruba encyklopedia|zakładka", "Audiobooka słuchamy, a e-book czytamy na urządzeniu.", "📱"],
+    ["Co to jest *bibliobus*?", "biblioteka na kółkach, która dojeżdża do wsi i miasteczek", "autobus szkolny|pociąg z książkami w Mongolii|statek z biblioteką", "Bibliobusy jeżdżą m.in. po Hiszpanii.", "🚌"]
+  ]);
+
+  const TEKSTY2 = mc("Teksty", [
+    ["Kto namalował obraz „Piłkarze” otwierający rozdział?", "Andrew Macara", "Jan Matejko|Józef Chełmoński|Andrzej Maleszka", "„Piłkarze” Andrew Macary pochodzą z 1993 roku.", "🖼️"],
+    ["Na czym zapisywano informacje w Mezopotamii?", "na glinianych tabliczkach", "na papirusie|na pergaminie|w e-bookach", "Tak mówi tekst „Książki dawniej i dziś”.", "🧱"],
+    ["Z czego wytwarzano papirus w Egipcie?", "z roślin", "ze skóry zwierząt|z gliny|z metalu", "Pergamin robiono ze skóry zwierząt, a papirus z roślin.", "🌿"],
+    ["Z czego robiono pergamin?", "ze skóry zwierząt", "z roślin|z gliny|z drewna", "W Europie do pisania używano pergaminu ze skóry zwierząt.", "📜"],
+    ["Kto dawniej przepisywał książki ręcznie, litera po literze?", "mnisi w klasztorach", "drukarze|księgarze|korepetytorzy", "Dlatego książki były drogie, rzadkie i traktowane jak skarb.", "🙏"],
+    ["Kto w XV wieku wynalazł druk?", "Jan Gutenberg", "Mikołaj Kopernik|Jan Brzechwa|Jan Matejko", "Dzięki drukowi książki powstawały szybciej i stały się tańsze.", "🖨️"],
+    ["Jaka była pierwsza książka, która ukazała się drukiem?", "Biblia", "„Akademia pana Kleksa”|encyklopedia|słownik", "Wydał ją w połowie XV wieku Jan Gutenberg. Jeden egzemplarz jest w muzeum w Pelplinie.", "📖"],
+    ["W jakim polskim mieście jest muzeum z egzemplarzem Biblii Gutenberga?", "w Pelplinie", "w Gnieźnie|w Wieliczce|w Krakowie", "Tak podaje notatka w formie krótkiego tekstu.", "🏛️"],
+    ["Jak dowozi się książki do wiosek w Mongolii?", "na grzbietach wielbłądów", "na osiołkach|statkiem|metrem", "To jedna z niezwykłych bibliotek świata.", "🐫"],
+    ["Która niezwykła biblioteka odwiedza dzieci w górach Kolumbii?", "biblioteka na osiołkach", "biblioteka na wielbłądach|biblioteka w metrze|biblioteka na statku", "W Kolumbii działa biblioteka na osiołkach.", "🫏"],
+    ["Gdzie w Norwegii urządzono bibliotekę?", "na statku pływającym wzdłuż fiordów", "w metrze|na wielbłądach|w autobusie", "Biblioteka na statku pływa wzdłuż norweskich fiordów.", "🚢"],
+    ["Gdzie w Polsce można wypożyczyć książkę w drodze do szkoły lub pracy?", "w bibliotece w metrze", "na statku|na osiołku|w bibliobusie na pustyni", "Pasażerowie metra wypożyczają tam książki.", "🚇"],
+    ["Kto jest ilustratorem „Akademii pana Kleksa” z karty katalogowej?", "Jan Marcin Szancer", "Jan Brzechwa|Jan Gutenberg|Jan Matejko", "Na karcie: „il. Jan Marcin Szancer”. Autorem jest Jan Brzechwa.", "🎨"],
+    ["Ile stron ma „Akademia pana Kleksa” według karty katalogowej?", "129", "73|1991|21", "Opis fizyczny: 129 s. (1991 to rok wydania).", "🔢"],
+    ["Który z nich NIE jest bohaterem „Akademii pana Kleksa” z notatki w tabeli?", "Peter Hatcher", "Adam Niezgódka|szpak Mateusz|golarz Filip", "Peter Hatcher to narrator „Opowieści czwartoklasisty”.", "🐦"],
+    ["Co potrafi pan Kleks według rysnotki?", "zmniejszać się i powiększać, gotować potrawy ze szkiełek", "latać na miotle|mówić po angielsku|grać na fujarce", "Rysnotka pokazuje wygląd, umiejętności i cechy pana Kleksa.", "🧙"],
+    ["Którą z tych atrakcji podręcznik wymienia jako sposób na nudę w bibliotece?", "escape room, gry planszowe, robotyka, spotkania z autorami", "basen i sauna|kino 3D z popcornem|lekcje jazdy konnej", "W bibliotece są też origami, puzzle, Lego i kluby dyskusyjne.", "🧩"],
+    ["Co trzeba zrobić, żeby wziąć udział w wielu zajęciach w bibliotece?", "wcześniej się zapisać", "kupić bilet w kinie|przynieść własne książki|mieć dobre oceny", "Dlatego warto śledzić stronę internetową biblioteki.", "🗓️"],
+    ["Jak ułożone są książki w jednym dziale biblioteki?", "alfabetycznie według nazwisk autorów albo tytułów", "według koloru okładki|według grubości|losowo", "Najpierw szukamy działu (np. Poezja), a potem alfabetu.", "🔤"],
+    ["Kiedy zaczyna się rok szkolny, jeśli 1 września wypada w piątek, sobotę lub niedzielę?", "w najbliższy poniedziałek", "zawsze 1 września|15 września|w następny piątek", "Wtedy wakacje są trochę dłuższe.", "🎒"],
+    ["Co robiły dawniej dzieci z biednych rodzin na wsi?", "opiekowały się rodzeństwem, pilnowały zwierząt, pomagały w gospodarstwie", "wyjeżdżały na wakacje nad morze|uczyły się z korepetytorami|chodziły do kina", "Często musiały pracować zamiast chodzić do szkoły.", "🐄"],
+    ["Ile trwają dziś letnie wakacje w Polsce?", "2 miesiące (lipiec i sierpień)", "2 tygodnie|pół roku|cały czerwiec", "Dawniej dzieci mogły o takich wakacjach tylko pomarzyć.", "☀️"],
+    ["Kim jest dziś koleżanka taty, Ania, z „Po co nam ta szkoła?”?", "znaną lekarką, która operuje serca", "nauczycielką historii|pisarką|tenisistką", "Może pasję do biologii odkryła właśnie w szkole.", "🩺"],
+    ["Kto był przyjacielem Figgrotten w szkole?", "nauczyciel pan Stanley", "Sheila|Tomek|Wojtas", "Gdy wyjawiła mu swoje powody, zostali przyjaciółmi.", "🤝"],
+    ["Gdzie spotykała się grupa Petera, Jimmy'ego i Sheili?", "u Petera, bo tylko on miał własny pokój", "w bibliotece szkolnej|u Sheili|w parku", "Tak ustalili na początku projektu.", "🏠"],
+    ["Ile stron broszury miała napisać Sheila, a ile każdy z chłopców?", "Sheila 10, chłopcy po 5", "wszyscy po 5|Sheila 5, chłopcy po 10|Sheila 20, chłopcy nic", "Razem miało być 20 stron.", "📄"]
+  ]);
+
+  const PIS2 = mc("Pisownia", [
+    ["Która polska poetka otrzymała Literacką Nagrodę Nobla?", "Wisława Szymborska", "Iga Świątek|Joanna Kulmowa|Krystyna Wodnicka", "Imię i nazwisko piszemy wielką literą: Wisława Szymborska.", "🏅"],
+    ["Która tenisistka wygrała wiele turniejów dzięki talentowi i pracowitości?", "Iga Świątek", "Wisława Szymborska|Danuta Wawiłow|Sheila Tubman", "Iga Świątek: imię i nazwisko wielką literą.", "🎾"],
+    ["Który prezydent otrzymał Pokojową Nagrodę Nobla?", "Lech Wałęsa", "Fryderyk Chopin|Mikołaj Kopernik|Jan Matejko", "Lech Wałęsa dostał Pokojową Nagrodę Nobla.", "🕊️"],
+    ["Który wybitny kompozytor zagrał pierwszy koncert jako dziecko?", "Fryderyk Chopin", "Lech Wałęsa|Julian Tuwim|Jan Gutenberg", "Fryderyk Chopin był cudownym dzieckiem.", "🎹"],
+    ["Który astronom udowodnił, że Ziemia krąży wokół Słońca?", "Mikołaj Kopernik", "Jan Matejko|Henryk Sienkiewicz|Fryderyk Chopin", "Mikołaj Kopernik: imię i nazwisko wielką literą.", "🌍"],
+    ["Kto namalował „Bitwę pod Grunwaldem”?", "Jan Matejko", "Józef Chełmoński|Andrew Macara|Mikołaj Kopernik", "To jeden z najpopularniejszych obrazów Jana Matejki.", "🖌️"],
+    ["Kto namalował obraz „Bociany”?", "Józef Chełmoński", "Jan Matejko|Andrew Macara|Jan Marcin Szancer", "„Bociany” to jeden z najbardziej znanych obrazów Józefa Chełmońskiego.", "🦩"],
+    ["Kto napisał „W pustyni i w puszczy”?", "Henryk Sienkiewicz", "Jan Brzechwa|Julian Tuwim|Andersen", "Bohaterowie tej książki przeżyli wiele przygód w Afryce.", "🐘"],
+    ["Kto napisał wiersz „Spóźniony słowik”?", "Julian Tuwim", "Jan Brzechwa|Czesław Janczarski|Joanna Kulmowa", "Bohater wiersza przysporzył zmartwień pani Słowikowej.", "🐦"],
+    ["W jakiej baśni bohaterka na balu zgubiła pantofelek?", "„Kopciuszek”", "„Calineczka”|„Brzydkie kaczątko”|„Jaś i Małgosia”", "Tytuł baśni piszemy w cudzysłowie, wielką literą na początku.", "👠"],
+    ["W jakiej baśni bohaterka spała w łupinie po orzechu?", "„Calineczka”", "„Kopciuszek”|„Dziewczynka z zapałkami”|„Śpiąca królewna”", "Calineczka była malutka jak paluszek.", "🌰"],
+    ["W jakiej baśni bohaterka wyczuła ziarenko grochu?", "„Księżniczka na ziarnku grochu”", "„Księżniczka Na Ziarnku Grochu”|„księżniczka na ziarnku grochu”|„Księżniczka na Ziarnku grochu”", "Wielka litera tylko na początku tytułu.", "🫛"],
+    ["Który tytuł baśni jest zapisany poprawnie?", "„Dziewczynka z zapałkami”", "„Dziewczynka Z Zapałkami”|„dziewczynka z zapałkami”|„Dziewczynka z Zapałkami”", "Tylko pierwszy wyraz tytułu wielką literą.", "🔥"],
+    ["Który tytuł filmu jest zapisany poprawnie?", "„Kevin sam w domu”", "„Kevin Sam W Domu”|„kevin sam w domu”|„Kevin sam w Domu”", "Kevin to imię, więc wielką literą. Reszta małą.", "🏠"],
+    ["Który tytuł filmu jest zapisany poprawnie?", "„Dziki robot”", "„Dziki Robot”|„dziki robot”|„DZIKI robot”", "Tylko pierwszy wyraz wielką literą.", "🤖"],
+    ["Który tytuł filmu jest zapisany poprawnie?", "„Epoka lodowcowa”", "„Epoka Lodowcowa”|„epoka lodowcowa”|„Epoka lodowcowA”", "Tylko pierwszy wyraz wielką literą.", "🦥"],
+    ["Która piosenka stała się popularna dzięki filmowi „Kraina lodu”?", "„Mam tę moc”", "„Spóźniony słowik”|„Witajcie w naszej bajce”|„Jeden z dziesięciu”", "Tytuł piosenki: wielka litera tylko na początku.", "⛄"],
+    ["Prawda czy fałsz: w tytule *Opowieści czwartoklasisty* oba wyrazy piszemy wielką literą.", "fałsz", "prawda", "Wielką literą tylko pierwszy wyraz: „Opowieści czwartoklasisty”.", "📘"],
+    ["Prawda czy fałsz: w zdaniu *Mój kolega Strzała szybko biega* słowo Strzała piszemy małą literą.", "fałsz", "prawda", "To przezwisko, a przezwiska piszemy wielką literą.", "🏹"],
+    ["Jak poprawnie zapisać tytuł książki Andrzeja Maleszki?", "„Magiczne drzewo. Zaginiona para”", "„Magiczne Drzewo. Zaginiona Para”|„magiczne drzewo. zaginiona para”|„Magiczne drzewo. zaginiona para”", "Pierwszy wyraz i pierwszy wyraz po kropce piszemy wielką literą.", "🌳"]
+  ]);
+
+  const POJ2 = mc("Pojęcia", [
+    ["Która forma notatki układa informacje w kolumnach i wierszach?", "tabela", "rysnotka|krótki tekst|punkty", "Np. „Akademia pana Kleksa”: czas zdarzeń, miejsce zdarzeń, bohaterowie.", "📊"],
+    ["W której notatce temat jest w środku, a od niego odchodzą strzałki do ważnych informacji?", "schemat", "tabela|krótki tekst|punkty", "Np. schemat „Rodzaje rzeczownika” z trzema strzałkami.", "🕸️"],
+    ["Która forma notatki to lista najważniejszych informacji z numerami?", "punkty", "rysnotka|tabela|schemat", "Np. 1. Biblia, 2. połowa XV wieku, 3. Jan Gutenberg.", "🔢"],
+    ["Co wpiszesz w notatce w punktach o pierwszej drukowanej książce?", "Biblia · połowa XV wieku · Jan Gutenberg", "Akademia pana Kleksa · 1991 · Jan Brzechwa|Bociany · XIX wiek · Chełmoński|Marzenia · 2000 · Kulmowa", "Tak wygląda przykład z podręcznika.", "🖨️"],
+    ["Wybierz zestaw wyrazów, który pasuje do obrazu „Piłkarze”: dzieci grają w piłkę w ciepły dzień.", "ciepło · ruch · śmiech", "zimno · bezruch · cisza|mrok · zagrożenie · niepokój|deszcz · samotność · zmęczenie", "Na obrazie jest słoneczny dzień i dzieci grają razem w piłkę.", "⚽"],
+    ["Jak nazywamy osobę mówiącą w wierszu „W bibliotece”?", "podmiot mówiący", "narrator|bohater literacki|bibliotekarz", "W wierszu zawsze mówi podmiot mówiący.", "🗣️"],
+    ["W „Opowieściach czwartoklasisty” Sheila to…", "bohaterka literacka", "narratorka|autorka|podmiot mówiący", "Sheila występuje w utworze i bierze udział w wydarzeniach, ale nie opowiada.", "👧"],
+    ["Kim jest Judy Blume dla „Opowieści czwartoklasisty”?", "autorką", "narratorką|bohaterką|tłumaczką", "Autorką jest Judy Blume, a narratorem Peter.", "✍️"]
+  ]);
+
+  const PRZYP2 = mc("Odmiana", [
+    ["Które zwierzę może przetrwać w kosmosie? Szukaj nazwy w D. lp.: „Przeciętna długość niesporczaka to około 1 mm.”", "niesporczak", "głuptak|suhak|samogłów", "„Niesporczaka” to dopełniacz lp. (kogo? czego?).", "🐻"],
+    ["Zdanie „Miłośnik dźwięków cicho bębnił na metalowym wiadrze” pomaga zapamiętać…", "kolejność przypadków (M, D, C, B, N, Ms, W)", "rodzaje rzeczownika|zasady wielkiej litery|zawody książki", "Pierwsze litery wyrazów to pierwsze litery nazw przypadków.", "🥁"],
+    ["Uzupełnij tytuł: Robert Louis Stevenson, „Wyspa…”", "skarbów", "skarby|skarbami|skarbach", "„Wyspa skarbów”: dopełniacz lm. (czego?).", "🏴‍☠️"],
+    ["Uzupełnij tytuł: Adam Bahdaj, „Wakacje z…”", "duchami", "duchów|duchy|duchach", "„Wakacje z duchami”: narzędnik lm. (z kim?).", "👻"],
+    ["Uzupełnij tytuł: René Goscinny, „Mikołajek i inne…”", "chłopaki", "chłopaków|chłopakami|chłopakach", "„Mikołajek i inne chłopaki”: mianownik lm.", "👦"],
+    ["Jaką liczbę ma rzeczownik *kałamarze*?", "mnogą", "pojedynczą", "Jeden kałamarz, wiele kałamarzy: kałamarze to liczba mnoga.", "🖋️"]
+  ]);
+
   // ===== helpers =====
   const store = {
     get(k, d) { try { const v = localStorage.getItem("rozdz2-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -493,6 +594,8 @@ h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-h
   });
   const jobs = document.getElementById("jobs");
   JOBS.forEach(([n, pic, d]) => { const r = el("div"); r.append(el("b", null, pic + " " + n), document.createTextNode(": " + d)); jobs.append(r); });
+  const words = document.getElementById("words");
+  SLOWA.forEach(it => { const m = it.q.match(/\*(.+?)\*/); if (!m) return; const r = el("div"); r.append(el("b", null, m[1]), document.createTextNode(": " + it.c)); words.append(r); });
   const texts = document.getElementById("texts");
   TEXTS.forEach(([t, d]) => { const r = el("div"); r.append(el("b", null, t), document.createTextNode(": " + d)); texts.append(r); });
 
@@ -507,15 +610,15 @@ h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-h
   tabP.onclick = () => showTab("practice"); tabS.onclick = () => showTab("sheet");
 
   // ===== rounds =====
-  const POOLS = { pojecia: POJECIA, teksty: TEKSTY, rzecz: RODZ.concat(EMO), przyp: PRZYP, pis: PIS, zawody: ZAWODY };
+  const POOLS = { pojecia: POJECIA.concat(POJ2), teksty: TEKSTY.concat(TEKSTY2), rzecz: RODZ.concat(EMO), przyp: PRZYP.concat(PRZYP2), pis: PIS.concat(PIS2), zawody: ZAWODY, slowa: SLOWA };
   // Sprawdzian: like the chapter test, a bit of everything
-  const TEST_MIX = [["teksty", 4], ["pojecia", 3], ["rzecz", 2], ["przyp", 2], ["pis", 3], ["zawody", 1]];
-  const ROUNDS = { test: 15, order: 5 };
+  const TEST_MIX = [["teksty", 5], ["pojecia", 3], ["rzecz", 3], ["przyp", 2], ["pis", 3], ["zawody", 1], ["slowa", 3]];
+  const ROUNDS = { test: 20, order: 5 };
   const roundLen = () => ROUNDS[mode] || 10;
   const ORDER_N = 5;
   const decks = {};
   const draw = key => { if (!decks[key] || !decks[key].length) decks[key] = shuffle(POOLS[key]); return decks[key].pop(); };
-  const MODES = ["test", "pojecia", "teksty", "rzecz", "przyp", "pis", "zawody", "order"];
+  const MODES = ["test", "pojecia", "teksty", "slowa", "rzecz", "przyp", "pis", "zawody", "order"];
   let mode = store.get("mode", "test"); if (!MODES.includes(mode)) mode = "test";
   let state;
   function newRound() {
