@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Szkolne radości, szkolne smutki</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#EEF3FA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>.home-link{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-family:"Lexend",system-ui,sans-serif;font-size:14px;color:var(--muted,#5B6785);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#D6DEEC);background:var(--card,#FFFFFF)}.home-link:focus-visible{outline:3px solid var(--muted,#5B6785);outline-offset:2px}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lexend:wght@400;600&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: one phone column, same family as the other Polish apps */
+:root {
+  --bg: #EEF3FA; --card: #FFFFFF; --ink: #1B2540; --muted: #5B6785; --line: #D6DEEC;
+  --pl: #D2621C; --pl-soft: #FDEBDD;
+  --ok: #1E8A5F; --ok-soft: #DDF3E8;
+  --bad: #D0392F; --bad-soft: #FBE3E1;
+  --mark: #FFE08A;
+  --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Lexend", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121827; --card: #1C2438; --ink: #EDF1F9; --muted: #9AA6C2; --line: #2C3752;
+    --pl: #FF9B5C; --pl-soft: #3A2618; --ok: #4FCB95; --ok-soft: #173327; --bad: #FF7A70; --bad-soft: #3B1D1D;
+    --mark: #6B5410;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121827; --card: #1C2438; --ink: #EDF1F9; --muted: #9AA6C2; --line: #2C3752;
+  --pl: #FF9B5C; --pl-soft: #3A2618; --ok: #4FCB95; --ok-soft: #173327; --bad: #FF7A70; --bad-soft: #3B1D1D;
+  --mark: #6B5410;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.45; padding-inline: 16px; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible { outline: 3px solid var(--pl); outline-offset: 2px; }
+.app { max-width: 520px; margin: 0 auto; padding-block: 14px 40px; display: flex; flex-direction: column; gap: 16px; }
+header { display: flex; flex-direction: column; gap: 2px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: 38px; line-height: 1; margin: 0; color: var(--pl); }
+.note { color: var(--muted); font-size: 14px; margin: 0; }
+h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.1; margin: 0; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px; gap: 4px; }
+.tabs button { font-family: var(--font-display); font-weight: 800; font-size: 20px; padding: 8px 0 6px; border-radius: 12px; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+
+.modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.modes button { font-size: 14px; padding: 7px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.modes button[aria-pressed="true"] { background: var(--pl); border-color: var(--pl); color: var(--bg); font-weight: 600; }
+.modes button.exam { border-color: var(--pl); color: var(--pl); font-weight: 600; }
+.modes button.exam[aria-pressed="true"] { color: var(--bg); }
+
+.dots { display: flex; gap: 4px; }
+.dots span { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+.dots span.ok { background: var(--ok); } .dots span.no { background: var(--bad); } .dots span.now { background: var(--muted); }
+
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.q .pic { font-size: 54px; line-height: 1; }
+.q .kind { font-size: 13px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); }
+.q .ask { font-size: 20px; line-height: 1.38; font-weight: 600; text-wrap: balance; }
+.q .ask b { background: var(--mark); border-radius: 6px; padding: 0 4px; }
+.q .quote { font-size: 17px; line-height: 1.45; font-style: italic; background: var(--bg); border-radius: 14px; padding: 10px 12px; width: 100%; text-align: left; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opts.row3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+.opt { text-align: left; font-size: 17px; line-height: 1.3; font-weight: 600; padding: 13px 14px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
+.opts.row3 .opt { text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 24px; padding: 12px 4px 8px; }
+.opts.row3 .opt small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 13px; color: var(--muted); }
+.opt:disabled { opacity: .45; cursor: default; }
+.opt.picked-ok, .opt.show-ok { opacity: 1; border-color: var(--ok); background: var(--ok-soft); }
+.opt.picked-bad { opacity: 1; border-color: var(--bad); background: var(--bad-soft); }
+.why { width: 100%; background: var(--pl-soft); border-radius: 14px; padding: 10px 12px; font-size: 15px; text-align: left; }
+.feedback { min-height: 28px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 22px; }
+.feedback.ok { color: var(--ok); } .feedback.no { color: var(--bad); }
+.big-btn { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 21px; padding: 11px 16px 9px; border-radius: 16px; background: var(--ink); color: var(--bg); width: 100%; }
+.big-btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.big-btn:disabled { opacity: .4; cursor: default; }
+
+/* order mode */
+.slot { display: flex; align-items: flex-start; gap: 10px; text-align: left; font-size: 16px; line-height: 1.3; padding: 11px 12px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); }
+.slot .num { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 17px; background: var(--line); color: var(--muted); }
+.slot.picked { border-color: var(--pl); }
+.slot.picked .num { background: var(--pl); color: var(--bg); }
+.slot.right { border-color: var(--ok); background: var(--ok-soft); }
+.slot.right .num { background: var(--ok); color: var(--bg); }
+.slot.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.slot.wrong .num { background: var(--bad); color: var(--bg); }
+.slot:disabled { cursor: default; }
+.row2 { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+
+.result .score { font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums; }
+.result .msg { font-family: var(--font-display); font-weight: 800; font-size: 26px; }
+.review { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+.review .row { border-bottom: 1px solid var(--line); padding-bottom: 6px; font-size: 15px; }
+
+/* cheat sheet */
+.sheet { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+.card .h { font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.1; color: var(--pl); }
+.card .ex { color: var(--muted); }
+.card ul { margin: 2px 0 0; padding-left: 20px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th, .tbl td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.trio div { background: var(--pl-soft); border-radius: 12px; padding: 6px 4px; }
+.trio b { display: block; font-family: var(--font-display); font-size: 20px; }
+</style>
+
+<div class="app">
+  <a class="home-link" href="index.html">← Strona główna</a>
+  <header>
+    <div class="eyebrow">Polski · klasa 4 · rozdział II</div>
+    <h1>Szkolne radości, szkolne smutki</h1>
+    <p class="note">Test i ćwiczenia z całego rozdziału: teksty, pojęcia, rzeczownik, wielka litera, cudzysłów, notatki.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button id="tab-practice" role="tab" aria-selected="true">Ćwicz</button>
+    <button id="tab-sheet" role="tab" aria-selected="false">Ściąga</button>
+  </nav>
+
+  <section id="practice" style="display:flex;flex-direction:column;gap:14px">
+    <div class="modes" id="modes">
+      <button data-mode="test" class="exam">📝 Sprawdzian</button>
+      <button data-mode="pojecia">🧠 Pojęcia</button>
+      <button data-mode="teksty">📖 Teksty</button>
+      <button data-mode="rzecz">🧩 Rzeczownik</button>
+      <button data-mode="przyp">🎭 Przypadki</button>
+      <button data-mode="pis">✍️ Wielka litera i „ ”</button>
+      <button data-mode="zawody">📚 Ludzie książki</button>
+      <button data-mode="order">🔢 Kolejność</button>
+    </div>
+    <div id="quiz" style="display:flex;flex-direction:column;gap:14px"></div>
+  </section>
+
+  <section id="sheet" class="sheet" hidden>
+    <h2>Pojęcia literackie</h2>
+    <div class="card"><div class="h">🗣️ Podmiot mówiący</div>
+      <div>Osoba mówiąca <b>w wierszu</b>. Wyraża uczucia, przeżycia i poglądy albo opisuje świat.</div>
+      <div class="ex">„<i>Ja</i> nie lubię chodzić do szkoły” (J. Kulmowa, „Marzenia”)</div></div>
+    <div class="card"><div class="h">🎙️ Narrator</div>
+      <div>Ten, kto <b>opowiada</b> o wydarzeniach w utworze. Może <b>brać w nich udział</b> („Jestem chudy. I noszę okulary.”) albo <b>tylko obserwować</b> z boku („Zosia wzruszyła ramionami.”).</div>
+      <div><b>Uwaga!</b> Narratora nie mylimy z <b>autorem</b>.</div></div>
+    <div class="card"><div class="h">🦸 Bohater literacki</div>
+      <div>Postać, która <b>występuje w utworze</b> i <b>uczestniczy</b> w wydarzeniach.</div></div>
+    <div class="card"><div class="h">🌈 Epitet</div>
+      <div>Wyraz, który <b>określa rzeczownik</b> i nazywa jego cechy. Pomaga wyobrazić sobie świat utworu.</div>
+      <div class="ex"><u>smutny</u> człowiek, <u>wesoły</u> pies, <u>zielona</u> trawa, <u>stara</u> prawda, <u>mądra</u> bajka</div></div>
+
+    <h2>Rzeczownik</h2>
+    <div class="card"><div class="h">🧩 Co to jest?</div>
+      <div>Część mowy, która nazywa osoby, zwierzęta, rośliny, rzeczy, miejsca, emocje i zjawiska. Odpowiada na pytania <b>kto? co?</b></div>
+      <div class="ex">wujek, zając, krzak, pudełko, radość, deszcz</div></div>
+    <div class="card"><div class="h">⚽ Trzy drużyny, czyli rodzaje</div>
+      <div class="trio"><div><b>ten</b>r. męski<br>kolega</div><div><b>ta</b>r. żeński<br>lekarka</div><div><b>to</b>r. nijaki<br>kaczątko</div></div>
+      <div>Rodzaj sprawdzasz na <b>formie podstawowej</b> (jak w słowniku): kolegów → (ten) kolega, ławce → (ta) ławka.</div></div>
+    <div class="card"><div class="h">🎭 Przypadki: rzeczownik w kostiumach</div>
+      <table class="tbl" id="casetbl"><tr><th>Przypadek</th><th>Pytania</th><th>lp.</th><th>lm.</th></tr></table>
+      <div>Rzeczownik odmienia się przez <b>liczby</b> (pojedyncza, mnoga) i <b>przypadki</b>.</div></div>
+    <div class="card"><div class="h">🌹 Biernik z „-ę”</div>
+      <div>Rzeczowniki żeńskie w bierniku lp. mają na końcu <b>-ę</b>, choć często słyszymy „-e”.</div>
+      <div class="ex">zamówiłem kanapk<b>ę</b> i herbat<b>ę</b>, dam mamie róż<b>ę</b>, odwiedzimy babci<b>ę</b></div></div>
+
+    <h2>Pisownia</h2>
+    <div class="card"><div class="h">🔠 Wielką literą piszemy</div>
+      <ul>
+        <li>imiona, nazwiska, przydomki, pseudonimy, przezwiska: <i>Julian Tuwim, Bolesław Chrobry, Sokole Oko</i></li>
+        <li>imiona zwierząt i drzew: <i>Filemon (kot), Bartek (dąb)</i></li>
+        <li>tytuły książek, wierszy, filmów, obrazów, piosenek, programów</li>
+      </ul>
+      <div><b>W tytule</b> wielką literą tylko <b>pierwszy wyraz</b>, chyba że w środku jest imię, nazwisko lub nazwa miejsca: <i>„Opowieści czwartoklasisty”, „Jaś i Małgosia”, „Dzieci z Bullerbyn”</i>.</div>
+      <div>Znaczenie zmienia pisownię: <i>Róża</i> (imię) / <i>róża</i> (kwiat), <i>Kalina</i> (dziewczynka) / <i>kalina</i> (krzew).</div></div>
+    <div class="card"><div class="h">„ ” Cudzysłów i kursywa</div>
+      <div><b>Cudzysłów</b> stosujemy, gdy zapisujemy <b>tytuły</b> i <b>cytujemy czyjeś słowa</b>. Pierwszy znak na dole, drugi na górze: „…”.</div>
+      <div class="ex">Babcia powtarza: „Kto czyta książki, żyje podwójnie”.</div>
+      <div><b>Kursywa</b> to pochyła czcionka na komputerze, którą można użyć <b>zamiast</b> cudzysłowu (nie razem z nim).</div>
+      <div class="ex">Mówimy „w cudzysłowie”, tak jak „w rowie”.</div></div>
+
+    <h2>Notatka</h2>
+    <div class="card"><div class="h">🗒️ Dobra notatka</div>
+      <div>Zawiera <b>najważniejsze informacje</b> do zapamiętania. Jest krótka, zwięzła, zrozumiała, czytelna i uporządkowana.</div>
+      <div>Formy: <b>tekst</b>, <b>punkty</b>, <b>tabela</b>, <b>schemat</b>, <b>rysnotka</b> (tekst + rysunki).</div></div>
+
+    <h2>Ludzie książki</h2>
+    <div class="card" id="jobs"></div>
+
+    <h2>Teksty z rozdziału</h2>
+    <div class="card" id="texts"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  // ===== data =====
+  // Multiple-choice row: [question, correct, "wrong|wrong|wrong", explanation, emoji, quote?]
+  // *word* in a question is highlighted.
+  const mc = (kind, rows) => rows.map(([q, c, w, e, pic, quote]) => ({ kind, q, c, w: w.split("|"), e, pic, quote }));
+
+  const POJECIA = mc("Pojęcia", [
+    ["Jak nazywamy osobę, która mówi w wierszu?", "podmiot mówiący", "narrator|bohater literacki|autor", "Podmiot mówiący to osoba mówiąca w wierszu. Wyraża uczucia, przeżycia i poglądy.", "🗣️"],
+    ["Jak nazywamy tego, kto opowiada o wydarzeniach w utworze?", "narrator", "podmiot mówiący|autor|ilustrator", "Narrator opowiada o wydarzeniach. Nie mylimy go z autorem!", "🎙️"],
+    ["Jak nazywamy postać, która występuje w utworze i bierze udział w wydarzeniach?", "bohater literacki", "narrator|autor|czytelnik", "Bohater literacki występuje w utworze i uczestniczy w wydarzeniach.", "🦸"],
+    ["Jak nazywamy wyraz, który określa rzeczownik i nazywa jego cechy?", "epitet", "rzeczownik|cudzysłów|przypadek", "Epitet określa rzeczownik: zielona trawa, wesoły pies.", "🌈"],
+    ["Czy narrator to to samo co autor?", "Nie, narratora nie należy mylić z autorem", "Tak, to zawsze ta sama osoba|Tak, ale tylko w wierszach|Nie, narrator to zawsze zwierzę", "Autor pisze utwór, a narrator opowiada w nim historię. To nie to samo.", "🙅"],
+    ["Czy narrator może brać udział w wydarzeniach, o których opowiada?", "Tak, może w nich uczestniczyć albo tylko je obserwować", "Nie, zawsze tylko patrzy z boku|Tak, ale tylko w wierszach|Nie, narrator nigdy nic nie widzi", "Narrator może być jednym z bohaterów (mówi „ja”) albo obserwować wydarzenia z boku.", "👀"],
+    ["Jaki jest narrator w tym fragmencie?", "uczestniczy w wydarzeniach (mówi o sobie)", "tylko obserwuje z boku|to podmiot mówiący|to autor książki", "Narrator mówi „jestem”, „noszę”, więc opowiada o sobie i bierze udział w wydarzeniach.", "🤓", "Jestem chudy. I noszę okulary. I łatwo płaczę. (M. Musierowicz, „Bijacz”)"],
+    ["Jaki jest narrator w tym fragmencie?", "tylko obserwuje bohaterkę z boku", "opowiada o sobie|jest podmiotem mówiącym|to sama Zosia", "Narrator mówi o Zosi „ona”. Nie wiemy, kim jest, tylko przygląda się bohaterce.", "🔭", "Zosia wzruszyła ramionami. Uśmiechnęła się do siebie w duchu. To była jej pierwsza piątka z historii. (E. Nowak, „Cztery łzy”)"],
+    ["Które słowo jest *epitetem* w wyrażeniu „stara prawda”?", "stara", "prawda|obie|żadne", "„Stara” określa rzeczownik „prawda”, więc to epitet.", "📜"],
+    ["Który wyraz jest *epitetem*?", "wesoły (pies)", "pies|biegać|szybko", "„Wesoły” mówi, jaki jest pies. Epitet określa rzeczownik.", "🐶"],
+    ["W wierszu: „Piękne jest lato, miłe, wesołe”. Co określają epitety?", "lato", "szkołę|morze|góry", "Piękne, miłe, wesołe to epitety, które określają rzeczownik „lato”.", "☀️"],
+    ["Po co są epitety w wierszu?", "żeby łatwiej wyobrazić sobie, o czym jest utwór", "żeby wiersz był dłuższy|żeby był rym|żeby zapisać tytuł", "Epitety nazywają cechy, więc łatwiej wszystko sobie wyobrazić.", "🖼️"],
+    ["Co to jest notatka?", "zapis najważniejszych informacji do zapamiętania", "długie opowiadanie|wiersz z rymami|list do kolegi", "Notatka zawiera najważniejsze informacje, nie wszystko.", "🗒️"],
+    ["Jaka NIE powinna być dobra notatka?", "długa i pełna szczegółów", "krótka|czytelna|uporządkowana", "Dobra notatka jest krótka, zwięzła, zrozumiała, czytelna i uporządkowana.", "🙈"],
+    ["Która z tych form NIE jest rodzajem notatki?", "wiersz", "tabela|schemat|rysnotka", "Notatka może mieć formę tekstu, punktów, tabeli, schematu lub rysnotki.", "🤔"],
+    ["Co to jest rysnotka?", "notatka, w której tekst łączy się z rysunkami", "rysunek bez słów|notatka w tabeli|lista zakupów", "Rysnotka to notatka rysunkowa: hasła + rysunki, strzałki, chmurki.", "✏️"],
+    ["Co warto robić w notatce, żeby łatwiej zapamiętać?", "wyróżniać ważne rzeczy kolorem, podkreślać, dodawać ikonki", "pisać bardzo długie zdania|przepisać cały tekst|pisać bez akapitów", "Kolory, podkreślenia, ikonki i ramki porządkują notatkę.", "🖍️"],
+    ["Jak nazywa się znak „ ”?", "cudzysłów", "nawias|kursywa|myślnik", "„ ” to cudzysłów. Pierwszy znak stoi na dole, drugi na górze.", "„”"],
+    ["Co to jest kursywa?", "pochyła czcionka na komputerze", "znak „ ”|gruba czcionka|duża litera", "Kursywa to pochyłe litery. Używamy jej zamiast cudzysłowu w pliku na komputerze.", "💻"],
+    ["Jak nazywamy część mowy, która odpowiada na pytania kto? co?", "rzeczownik", "epitet|czasownik|przypadek", "Rzeczownik nazywa osoby, zwierzęta, rośliny, rzeczy, miejsca, emocje i zjawiska.", "🧩"]
+  ]);
+
+  const TEKSTY = mc("Teksty", [
+    // Marzenia
+    ["Kto napisał wiersz „Marzenia”?", "Joanna Kulmowa", "Krystyna Wodnicka|Czesław Janczarski|Marta H. Milewska", "„Marzenia” to wiersz Joanny Kulmowej.", "💭"],
+    ["Dlaczego osoba mówiąca w „Marzeniach” nie lubi chodzić do szkoły?", "bo w tornistrze nie mieszczą się marzenia", "bo jest leniwa|bo boi się nauczycieli|bo szkoła jest daleko", "W wierszu: „choć nic nie ma we mnie z lenia… bo w tornistrze się nie mieszczą marzenia”.", "🎒"],
+    ["Gdzie osoba mówiąca zostawia marzenia, gdy idzie do szkoły?", "w domu, pod stołem albo w szparze", "w tornistrze|pod ławką w klasie|u babci", "„Muszę zostawiać je w domu – pod stołem albo w jakiejś szparze.”", "🏠"],
+    ["Co dzieje się z marzeniami, gdy zostają same w domu?", "rosną i odbywają samotne podróże", "znikają na zawsze|śpią|bawią się z psem", "Marzenia rosną i podróżują, więc po szkole są „za dalekie i za duże”.", "🎈"],
+    // Po co nam ta szkoła?
+    ["Kto jest autorką tekstu „Po co nam ta szkoła?”?", "Marta H. Milewska", "Judy Blume|April Stevens|Joanna Kulmowa", "Autorką jest Marta H. Milewska.", "🏫"],
+    ["Jaki projekt robili Stefanek, Mieszko i ich kolega?", "„Szkoła marzeń”", "„Nasze miasto”|„Transport miejski”|„Biblioteka marzeń”", "Chłopcy mieli projekt „Szkoła marzeń” i pytali dorosłych o ich szkołę.", "📋"],
+    ["Do czego tata porównał szkołę?", "do małej szkoły życia", "do więzienia|do wakacji|do placu zabaw", "Tata: „Można powiedzieć, że szkoła to taka mała szkoła życia”.", "👨"],
+    ["Czego według taty uczy szkoła oprócz przedmiotów?", "radzenia sobie z trudnymi sytuacjami i ludźmi oraz pracy", "tylko dat z historii|grania w piłkę|wstawania w południe", "Tata mówił, że w szkole uczymy się radzić sobie z różnymi ludźmi i rzeczami. Szkoła uczy też pracować i kształtuje charakter.", "💪"],
+    ["Czego tata najbardziej nie znosił w szkole?", "historii ze srogim nauczycielem", "przerw|wf-u|matematyki", "Nauczyciel historii przepytywał z dat i krzyczał. „Ależ to był stres!”", "😬"],
+    ["Po co tata opowiedział o koleżance Ani, która dziś jest lekarką?", "żeby pokazać, że w szkole można odkryć swoją pasję", "żeby się pochwalić|żeby straszyć lekarzem|bo Ania była jego siostrą", "Ania pokochała biologię w szkole i dziś ratuje ludziom życie.", "🫀"],
+    ["Kto z chłopców bardzo nie lubi apeli?", "Stefanek", "Mieszko|tata|narrator", "„Nam też! Nam też!” – podłapał Stefanek, który bardzo nie lubi apeli.", "🥱"],
+    // Opowieści czwartoklasisty
+    ["Kto jest narratorem w „Opowieściach czwartoklasisty”?", "Peter, który bierze udział w wydarzeniach", "Sheila|pani Haver|autorka Judy Blume", "Peter mówi „ja”, „my” i uczestniczy w projekcie.", "👦"],
+    ["Czym zajmowała się grupa Petera, Jimmy'ego i Sheili w projekcie „Nasze miasto”?", "transportem", "historią szkoły|zwierzętami|parkami", "Mieli przygotować broszurkę, plakat i prezentację o transporcie.", "🚌"],
+    ["Jakiego koloru tablicę kupili bohaterowie?", "żółtą", "niebieską|zieloną|czerwoną", "Jimmy chciał niebieską, ale Sheila uznała, że żółty jest żywszy.", "🟨"],
+    ["Jaki pomysł miał Peter na korki w Nowym Jorku?", "pozbyć się samochodów i wprowadzić kolej jednotorową", "zbudować więcej dróg|jeździć na rowerach|zamknąć szkoły", "Peter chciał, żeby po mieście jeździła tylko kolej jednotorowa.", "🚝"],
+    ["Co Sheila dopisała na okładce broszurki?", "że ręcznie przepisała ją panna Sheila Tubman", "tylko swoje imię|„Najlepsza praca”|datę oddania", "Chłopcy uznali to za niesprawiedliwe, bo na plakacie nie podpisali się sami.", "✍️"],
+    ["Dlaczego zachowanie Sheili było autorytarne?", "bo narzucała chłopcom swoje zdanie", "bo często zmieniała zdanie|bo obrażała się na chłopców|bo unikała pracy", "Autorytarnie zachowuje się ktoś, kto narzuca innym swoje zdanie i decyduje sam.", "👑"],
+    ["Jak skończyła się kłótnia o okładkę?", "Sheila obiecała usunąć swoje nazwisko", "Jimmy podarł broszurkę|pani Haver dała im jedynkę|chłopcy dopisali swoje nazwiska", "„Poddaję się. Wygraliście. Usunę swoje nazwisko.”", "🤝"],
+    // Figgrotten
+    ["Jak naprawdę ma na imię Figgrotten?", "Frances", "Sheila|Ania|Zosia", "Pan Stanley zwraca się do niej: „Frances”.", "👧"],
+    ["Dlaczego Figgrotten przestała zgłaszać się na lekcjach?", "bo zauważyła, że inne dzieci się przy tym kulą i uważają ją za irytującą", "bo nic nie wiedziała|bo nie lubiła pana Stanleya|bo była chora", "Gdy była bardzo aktywna, inni się „najeżali”, więc zamilkła.", "🤐"],
+    ["Co to jest ułamek niewłaściwy według Figgrotten?", "taki, w którym licznik jest większy od mianownika", "taki, który jest źle zapisany|taki, w którym licznik jest mniejszy|ułamek z zerem", "Tak odpowiedziała Figgrotten panu Stanleyowi.", "➗"],
+    ["Co robiła Figgrotten, gdy nudziła się na lekcji?", "patrzyła przez okno w niebo i rozmyślała", "rysowała w zeszycie|rozmawiała z kolegą|spała", "Patrzyła w niebo. Raz zachwyciła się księżycem widocznym w środku dnia.", "🌙"],
+    ["O czym była lekcja w pierwszej klasie, na której Figgrotten wykrzykiwała „ja, ja, ja”?", "o dinozaurach", "o ułamkach|o krukach|o gwiazdach", "Tak się ekscytowała dinozaurami, że prawie wstawała z ławki.", "🦕"],
+    // W bibliotece
+    ["O jakiej porze roku mówi pierwsza strofa wiersza „W bibliotece”?", "o jesieni", "o lecie|o zimie|o wiośnie", "„Jeszcze liście kolorowe lecą w trawę”, a wiatr wieje za kołnierz.", "🍂"],
+    ["Jakie epitety określają w wierszu słowa prawda, bajka i wiersz?", "stara, mądra, piękny", "nowa, śmieszna, krótki|długa, nudna, smutny|wielka, mała, cichy", "„Starą prawdę, mądrą bajkę, piękny wiersz”.", "📚"],
+    ["Dlaczego w bibliotece z wiersza „trąbią słonie” i „krzyczą Indianie”?", "bo książki przenoszą nas w różne światy", "bo do biblioteki wpuszczono zoo|bo jest tam głośno|bo to sen", "Z książek na półkach „wychodzą” przygody, zwierzęta i podróże.", "🐘"],
+    // Misja: biblioteka
+    ["Co to jest audiobook?", "książka do słuchania", "książka z obrazkami|książka do kolorowania|gazeta", "Audiobook słuchamy, a e-book czytamy na czytniku.", "🎧"],
+    ["Co to jest sygnatura w katalogu biblioteki?", "numer, który pomaga znaleźć książkę na półce", "podpis autora|cena książki|liczba stron", "Sygnatura to numer ułatwiający wyszukanie książki.", "🔢"],
+    ["Co możesz zrobić, gdy książka, którą chcesz, jest już wypożyczona?", "zarezerwować ją albo poprosić o odłożenie", "zabrać ją komuś|kupić ją od bibliotekarza|nic się nie da zrobić", "Bibliotekarz może ją odłożyć, a w katalogu online można ją zarezerwować.", "📌"],
+    ["Co zrobić, jeśli nie zdążysz oddać książki w terminie?", "poprosić o przedłużenie wypożyczenia", "schować ją na zawsze|oddać inną książkę|nic nie mówić", "Przedłużenie można załatwić w bibliotece albo w katalogu online.", "⏰"],
+    ["Kto jest autorem „Akademii pana Kleksa”?", "Jan Brzechwa", "Julian Tuwim|Henryk Sienkiewicz|Andrzej Maleszka", "Pokazuje to karta katalogowa w podręczniku.", "🎩"],
+    // Kto wymyślił wakacje?
+    ["Do którego wieku nie było obowiązku szkolnego?", "do XVII wieku", "do XX wieku|do X wieku|do XV wieku", "„Aż do XVII wieku nie było obowiązku szkolnego.”", "📜"],
+    ["Gdzie dawniej uczyły się dzieci z zamożnych rodzin?", "w domach, z korepetytorami", "w fabrykach|na polu|w klasztorach", "Korepetytor to prywatny nauczyciel.", "🏰"],
+    ["Kto w Polsce decyduje, kiedy zaczynają się i kończą wakacje?", "Ministerstwo Edukacji Narodowej (MEN)", "dyrektor szkoły|rodzice|uczniowie", "MEN publikuje kalendarz roku szkolnego.", "🏛️"],
+    ["Jak ustalić ostatni dzień roku szkolnego?", "to pierwszy piątek po 20 czerwca", "to zawsze 30 czerwca|to pierwszy poniedziałek lipca|to 20 czerwca", "Szukamy 20 czerwca i zakreślamy pierwszy piątek po tej dacie.", "📅"],
+    ["20 czerwca to sobota. Którego dnia uczniowie odbiorą świadectwa?", "26 czerwca", "19 czerwca|22 czerwca|30 czerwca", "Pierwszy piątek po sobocie 20 czerwca to 26 czerwca.", "🎓"],
+    // Upiór w szkole
+    ["Kto jest narratorem we fragmencie „Upiór w szkole”?", "Tomek", "Wojtas|polonistka|nowa uczennica", "Narrator mówi o sobie: „Cześć! Mam na imię Tomek”.", "👻"],
+    ["Jak polonistka nazwała spóźnionego Tomka?", "panem Spóźnialskim", "panem Gadułą|panem Śpiochem|panem Ważniakiem", "„Siadaj, panie Spóźnialski!”", "⌛"],
+    ["W jakim kształcie było zapięcie kuferka nowej uczennicy?", "smoka", "kota|serca|gwiazdy", "Kuferek miał zapięcie w kształcie smoka.", "🐉"],
+    ["Dlaczego Tomek poczuł, że nowa koleżanka traktuje go z góry?", "bo ledwo odwróciła ku niemu głowę", "bo go wyśmiała|bo zabrała mu zeszyt|bo przesiadła się", "„Raczyła odwrócić ku mnie głowę tylko odrobinę.”", "😒"],
+    // Powitanie
+    ["Kto jest podmiotem mówiącym w wierszu „Powitanie” Czesława Janczarskiego?", "dzieci, które wracają z wakacji do szkoły", "nauczyciel|las|morze", "Świadczą o tym słowa: żegnamy, będziemy, wracamy, witamy.", "🏖️"]
+  ]);
+
+  const EMO = mc("Rzeczownik", [
+    ["Policz *rzeczowniki*: „Na bezludną wyspę moja koleżanka zabrałaby kota, ulubioną książkę i koszyk truskawek.”", "6", "4|5|7", "wyspę, koleżanka, kota, książkę, koszyk, truskawek: to 6 rzeczowników.", "🏝️"],
+    ["„…zabrałaby kota, ulubioną książkę i koszyk truskawek”. Jaki rodzaj ma *truskawek*?", "żeński (ta truskawka)", "męski (ten truskawek)|nijaki (to truskawko)|nie ma rodzaju", "Forma podstawowa to „truskawka”, a mówimy „ta truskawka”, więc rodzaj żeński.", "🍓"],
+    ["Który wyraz jest *rzeczownikiem*?", "radość", "radosny|cieszyć się|wesoło", "Radość to emocja, a rzeczowniki nazywają też emocje. Pytamy: co? radość.", "😊"],
+    ["Który wyraz jest *rzeczownikiem*?", "deszcz", "mokry|padać|głośno", "Rzeczowniki nazywają też zjawiska pogodowe: deszcz, śnieg, burza.", "🌧️"],
+    ["Jaki rzeczownik nazywa emocję z emotki 😢?", "smutek", "smutny|płakać|łzawo", "Smutek to rzeczownik (co? smutek), a smutny to przymiotnik.", "😢"],
+    ["Jaki rzeczownik nazywa emocję z emotki 😠?", "złość", "zły|złościć się|groźnie", "Pytamy: co? złość. To rzeczownik.", "😠"],
+    ["Jak się nazywa cecha kogoś, kto spokojnie czeka na swoją kolej i nie przerywa innym?", "cierpliwość", "odwaga|skąpstwo|zarozumiałość", "Cierpliwość to rzeczownik rodzaju żeńskiego (ta cierpliwość).", "🐢"],
+    ["Jak się nazywa cecha kogoś, kto nie boi się trudnych zadań i broni słabszych?", "odwaga", "cierpliwość|skąpstwo|lenistwo", "Odwaga: ta odwaga, rodzaj żeński.", "🦁"],
+    ["Jak się nazywa cecha kogoś, kto uważa się za lepszego od innych?", "zarozumiałość", "odwaga|cierpliwość|oszczędność", "Zarozumiałość: ta zarozumiałość, rodzaj żeński.", "🦚"],
+    ["Uzupełnij poprawnie: Czytam (książka), która nie chce się skończyć.", "książkę", "książke|książką|książki", "Biernik (kogo? co?) rodzaju żeńskiego kończy się na -ę: czytam książkę.", "📖"],
+    ["Uzupełnij poprawnie: Schowałam do kieszeni (moneta).", "monetę", "monete|monetą|moneta", "Co schowałam? monetę. Piszemy -ę, choć często mówimy -e.", "🪙"],
+    ["Uzupełnij poprawnie: Zobaczyłem (chmura), która wyglądała jak smok.", "chmurę", "chmure|chmurą|chmury", "Kogo? co? zobaczyłem → chmurę.", "☁️"],
+    ["Uzupełnij poprawnie: Czy znasz (gra), w którą nie da się przegrać?", "grę", "gre|grą|gry", "Kogo? co? znasz → grę.", "🎲"],
+    ["Uzupełnij poprawnie: Staram się rozwijać swoją (pasja).", "pasję", "pasje|pasją|pasji", "Kogo? co? rozwijać → pasję.", "🎸"],
+    ["Która forma jest poprawna?", "Dam mamie różę.", "Dam mamie róże.|Dam mamie różą.|Dam mamie róża.", "Jedną różę: biernik lp. kończy się na -ę.", "🌹"],
+    ["Która forma jest poprawna?", "Odwiedzimy babcię.", "Odwiedzimy babcie.|Odwiedzimy babcią.|Odwiedzimy babcia.", "Kogo odwiedzimy? babcię (z -ę na końcu).", "👵"],
+    ["Prawda czy fałsz: rzeczownik *wakacje* w bierniku ma zakończenie -ę.", "fałsz", "prawda", "Mamy „widzę wakacje”, bez -ę. Wakacje występują tylko w liczbie mnogiej.", "🏖️"],
+    ["Prawda czy fałsz: każdy rzeczownik ma tylko jeden rodzaj.", "prawda", "fałsz", "Jak zawodnik w drużynie: rzeczownik nie zmienia „klubu”, czyli rodzaju.", "⚽"],
+    ["Którym miastem była pierwsza stolica Polski (rodzaj nijaki)?", "Gniezno", "Warszawa|Kraków|Poznań", "To Gniezno: to Gniezno, rodzaj nijaki.", "🏰"],
+    ["W którym mieście jest słynna kopalnia soli (rodzaj żeński)?", "Wieliczka", "Poznań|Opole|Inowrocław", "To Wieliczka: ta Wieliczka, rodzaj żeński.", "🧂"],
+    ["Która góra ma kształt śpiącego rycerza (rodzaj męski)?", "Giewont", "Śnieżka|Łysica|Skrzyczne", "To Giewont: ten Giewont, rodzaj męski.", "⛰️"]
+  ]);
+
+  // Rodzaj: word as it appears | base form | m/ż/n
+  const RODZAJ = [
+    ["kolegów", "kolega", "m"], ["ławce", "ławka", "ż"], ["dziecka", "dziecko", "n"], ["dziadek", "dziadek", "m"],
+    ["długopisem", "długopis", "m"], ["wizyty", "wizyta", "ż"], ["koleżanką", "koleżanka", "ż"], ["słońcu", "słońce", "n"],
+    ["zwierzę", "zwierzę", "n"], ["strumień", "strumień", "m"], ["łąka", "łąka", "ż"], ["liść", "liść", "m"],
+    ["roślina", "roślina", "ż"], ["przyroda", "przyroda", "ż"], ["mech", "mech", "m"], ["niebo", "niebo", "n"],
+    ["meczu", "mecz", "m"], ["babci", "babcia", "ż"], ["drużyna", "drużyna", "ż"], ["gola", "gol", "m"],
+    ["kciuki", "kciuk", "m"], ["boisku", "boisko", "n"], ["ubrania", "ubranie", "n"], ["stroje", "strój", "m"],
+    ["kaczątko", "kaczątko", "n"], ["lekarka", "lekarka", "ż"], ["wujek", "wujek", "m"], ["pudełko", "pudełko", "n"],
+    ["miłość", "miłość", "ż"], ["deszcz", "deszcz", "m"], ["książkami", "książka", "ż"], ["szkole", "szkoła", "ż"],
+    ["pióra", "pióro", "n"], ["tornistrach", "tornister", "m"], ["kredą", "kreda", "ż"], ["mężczyzna", "mężczyzna", "m"],
+    ["muzeum", "muzeum", "n"], ["samochód", "samochód", "m"], ["rywalizacji", "rywalizacja", "ż"], ["imię", "imię", "n"]
+  ];
+  const GEN = { m: ["ten", "r. męski"], ż: ["ta", "r. żeński"], n: ["to", "r. nijaki"] };
+  const RODZ = RODZAJ.map(([w, base, g]) => ({
+    kind: "Jaki rodzaj?", type: "rodzaj", pic: "🧩",
+    q: "Jaki rodzaj ma rzeczownik *" + w + "*?", c: g, w: ["m", "ż", "n"].filter(x => x !== g),
+    e: (w === base ? "" : w + " → ") + "(" + GEN[g][0] + ") " + base + ": rodzaj " + { m: "męski", ż: "żeński", n: "nijaki" }[g] + "."
+  }));
+
+  // Przypadki: sentence with *noun* | case | liczba
+  const CASES = {
+    M:  { n: "mianownik",   e: "🎩", q: "kto? co?",       h: "(jest)" },
+    D:  { n: "dopełniacz",  e: "👻", q: "kogo? czego?",   h: "(nie ma)" },
+    C:  { n: "celownik",    e: "🎯", q: "komu? czemu?",   h: "(przyglądam się)" },
+    B:  { n: "biernik",     e: "👀", q: "kogo? co?",      h: "(widzę)" },
+    N:  { n: "narzędnik",   e: "🤝", q: "z kim? z czym?", h: "(idę z)" },
+    Ms: { n: "miejscownik", e: "💭", q: "o kim? o czym?", h: "(mówię o)" },
+    W:  { n: "wołacz",      e: "📣", q: "o!",             h: "(witaj!)" }
+  };
+  const CORDER = ["M", "D", "C", "B", "N", "Ms", "W"];
+  const UCZEN = { M: ["uczeń", "uczniowie"], D: ["ucznia", "uczniów"], C: ["uczniowi", "uczniom"], B: ["ucznia", "uczniów"], N: ["uczniem", "uczniami"], Ms: ["uczniu", "uczniach"], W: ["uczniu!", "uczniowie!"] };
+  const SENT = [
+    ["*Kot* śpi na kanapie.", "M", "lp"], ["Widzę *kota*.", "B", "lp"], ["Idę z *kotem*.", "N", "lp"],
+    ["Nie widzę *jeża*, bo schował się pod liśćmi.", "D", "lp"], ["Przyglądam się *jeżowi*, który drepcze po ścieżce.", "C", "lp"],
+    ["Pomyślałam o *jeżu*, gdy usłyszałam szelest.", "Ms", "lp"], ["Hej, *jeżu*, dokąd tak się śpieszysz?", "W", "lp"],
+    ["Uczniowie chodzili w *mundurkach*.", "Ms", "lm"], ["Nosili mundurki z białym *kołnierzykiem*.", "N", "lp"],
+    ["Książki nosili w *tornistrach*.", "Ms", "lm"], ["W klasie stały drewniane *ławki*.", "M", "lm"],
+    ["Nauczyciel pisał na tablicy *kredą*.", "N", "lp"], ["Na ławkach stały *kałamarze* z atramentem.", "M", "lm"],
+    ["Wszystko zapisywali w *kajetach*.", "Ms", "lm"], ["Usiadłem w pierwszym *rzędzie*.", "Ms", "lp"],
+    ["Uczeń podniósł *głowę*.", "B", "lp"], ["*Uczeń* podniósł głowę.", "M", "lp"], ["Nauczyciel zadał *pytanie*.", "B", "lp"],
+    ["Siedziałem tam podczas *lekcji* matematyki.", "D", "lp"], ["Adam Bahdaj, „Wakacje z *duchami*”", "N", "lm"],
+    ["R. L. Stevenson, „Wyspa *skarbów*”", "D", "lm"], ["„Kto ukradł *naszyjnik* babci Feli?”", "B", "lp"],
+    ["„Mikołajek i inne *chłopaki*”", "M", "lm"], ["*Głuptaki* poruszają się niezgrabnie na lądzie.", "M", "lm"],
+    ["Grupa *suhaków* odpoczywa wśród traw.", "D", "lm"], ["Przeciętna długość *niesporczaka* to około 1 mm.", "D", "lp"],
+    ["Naukowcy obserwowali *samogłowa*.", "B", "lp"], ["Komu wysyłasz pozdrowienia? *Babci*.", "C", "lp"],
+    ["Z kim chcesz pojechać na wakacje? Z *przyjaciółmi*.", "N", "lm"], ["Lubię rozmawiać o *filmach*.", "Ms", "lm"],
+    ["Mam muchy w *nosie*.", "Ms", "lp"], ["Padam na *nos*.", "B", "lp"], ["Kręcę *nosem* na zupę.", "N", "lp"]
+  ];
+  const PRZYP = SENT.map(([s, k, l]) => ({
+    kind: "Jaki przypadek?", type: "przyp", pic: CASES[k].e, q: s, c: CASES[k].n,
+    w: shuffle(CORDER.filter(x => x !== k)).slice(0, 3).map(x => CASES[x].n),
+    e: CASES[k].e + " " + CASES[k].n + ": " + CASES[k].q + " " + CASES[k].h + ", liczba " + (l === "lp" ? "pojedyncza" : "mnoga") + "."
+  })).concat(mc("Odmiana", [
+    ["Ile jest przypadków w języku polskim?", "siedem", "pięć|sześć|osiem", "M, D, C, B, N, Ms, W: siedem przypadków.", "7️⃣"],
+    ["Na jakie pytania odpowiada *narzędnik*?", "z kim? z czym?", "kogo? czego?|komu? czemu?|o kim? o czym?", "Narzędnik: (idę) z kim? z czym?", "🤝"],
+    ["Na jakie pytania odpowiada *dopełniacz*?", "kogo? czego? (nie ma)", "kogo? co? (widzę)|kto? co? (jest)|komu? czemu?", "Dopełniacz: kogo? czego? nie ma.", "👻"],
+    ["Na jakie pytania odpowiada *biernik*?", "kogo? co? (widzę)", "kogo? czego? (nie ma)|komu? czemu?|z kim? z czym?", "Biernik: kogo? co? widzę.", "👀"],
+    ["Odmień: z kim idę? z…", "uczniem", "uczniu|uczniowi|ucznia", "Narzędnik lp.: (z) uczniem.", "🧑‍🎓"],
+    ["Odmień: komu się przyglądam? (lp.)", "uczniowi", "uczniu|uczniem|uczniom", "Celownik lp.: uczniowi.", "🧑‍🎓"],
+    ["Odmień: kogo nie ma? (lm.)", "uczniów", "uczniach|uczniami|uczniom", "Dopełniacz lm.: (nie ma) uczniów.", "🧑‍🎓"],
+    ["Odmień: o kim mówię? (lm.)", "o uczniach", "o uczniów|o uczniami|o uczniom", "Miejscownik lm.: o uczniach.", "🧑‍🎓"],
+    ["Wołacz liczby pojedynczej od „uczeń” to…", "uczniu!", "uczeń!|ucznia!|uczniem!", "Wołacz: o! uczniu!", "📣"],
+    ["Przez co odmienia się rzeczownik?", "przez liczby i przypadki", "przez czasy i osoby|tylko przez rodzaje|nie odmienia się", "Rzeczownik ma liczbę pojedynczą i mnogą oraz 7 przypadków. Rodzaj się nie zmienia.", "🎭"]
+  ]));
+
+  const PIS = mc("Pisownia", [
+    ["Który tytuł jest zapisany poprawnie?", "„Opowieści czwartoklasisty”", "„Opowieści Czwartoklasisty”|„opowieści czwartoklasisty”|„OPOWIEŚCI czwartoklasisty”", "W tytule wielką literą piszemy tylko pierwszy wyraz.", "📘"],
+    ["Który tytuł jest zapisany poprawnie?", "„Dzieci z Bullerbyn”", "„Dzieci z bullerbyn”|„Dzieci Z Bullerbyn”|„dzieci z Bullerbyn”", "Bullerbyn to nazwa miejscowości, więc też wielką literą.", "🏡"],
+    ["Który tytuł jest zapisany poprawnie?", "„Jaś i Małgosia”", "„Jaś i małgosia”|„Jaś I Małgosia”|„jaś i małgosia”", "Imiona w środku tytułu piszemy wielką literą.", "🍬"],
+    ["Który tytuł jest zapisany poprawnie?", "„W pustyni i w puszczy”", "„W Pustyni i w Puszczy”|„w pustyni i w puszczy”|„W Pustyni I W Puszczy”", "Tylko pierwszy wyraz wielką literą.", "🐘"],
+    ["Który tytuł jest zapisany poprawnie?", "„Brzydkie kaczątko”", "„Brzydkie Kaczątko”|„brzydkie kaczątko”|„brzydkie Kaczątko”", "Tylko pierwszy wyraz tytułu wielką literą.", "🦢"],
+    ["Który tytuł jest zapisany poprawnie?", "„Spóźniony słowik”", "„Spóźniony Słowik”|„spóźniony słowik”|„SPÓŹNIONY słowik”", "Wiersz Juliana Tuwima: wielka litera tylko na początku.", "🐦"],
+    ["Który tytuł obrazu Jana Matejki jest zapisany poprawnie?", "„Bitwa pod Grunwaldem”", "„Bitwa pod grunwaldem”|„Bitwa Pod Grunwaldem”|„bitwa pod Grunwaldem”", "Grunwald to nazwa miejsca, więc wielką literą.", "⚔️"],
+    ["Który tytuł jest zapisany poprawnie?", "„Akademia pana Kleksa”", "„Akademia Pana Kleksa”|„akademia pana Kleksa”|„Akademia pana kleksa”", "Kleks to nazwisko, więc wielka litera. „pana” piszemy małą.", "🎩"],
+    ["Który tytuł piosenki jest zapisany poprawnie?", "„Mam tę moc”", "„Mam Tę Moc”|„mam tę moc”|„Mam tę Moc”", "Tylko pierwszy wyraz wielką literą.", "❄️"],
+    ["Jak zapisać: Mój kolega (STRZAŁA) szybko biega?", "Strzała", "strzała", "To przezwisko kolegi, a przezwiska piszemy wielką literą.", "🏃"],
+    ["Jak zapisać: Moja siostra (KALINA) pomogła mi w matematyce?", "Kalina", "kalina", "To imię dziewczynki, więc wielką literą. Kalina krzew to „kalina”.", "👧"],
+    ["Jak zapisać: W ogrodzie rośnie czerwona (KALINA)?", "kalina", "Kalina", "To nazwa krzewu, więc małą literą.", "🌿"],
+    ["Jak zapisać: Napisałam SMS do (RÓŻA)?", "Róży", "róży", "Róża to imię osoby: wielka litera.", "📱"],
+    ["Jak zapisać: Nigdy nie widziałem tak pięknej (RÓŻA)?", "róży", "Róży", "To nazwa kwiatu: mała litera.", "🌹"],
+    ["Jak zapisać: Zjadłam paczkę żelków, ale ze mnie (ŁASUCH)!", "łasuch", "Łasuch", "Tu „łasuch” znaczy „ktoś, kto lubi słodycze”: mała litera.", "🍬"],
+    ["Jak zapisać: Moim ulubionym smerfem jest (ŁASUCH).", "Łasuch", "łasuch", "Łasuch to imię smerfa: wielka litera.", "🧁"],
+    ["Jak zapisać: W Polsce (RYŚ) jest zwierzęciem pod ochroną.", "ryś", "Ryś", "Chodzi o zwierzę: mała litera.", "🐈"],
+    ["Jak zapisać: Jutro (RYŚ), mój starszy brat, zorganizuje turniej.", "Ryś", "ryś", "To imię brata: wielka litera.", "🎲"],
+    ["Co piszemy wielką literą?", "imiona zwierząt, np. kot Filemon", "nazwy zwierząt, np. kot|nazwy kwiatów, np. róża|dni tygodnia", "Imiona zwierząt i drzew piszemy wielką literą: Filemon, Toffik, dąb Bartek.", "🐱"],
+    ["Który zapis jest poprawny?", "król Bolesław Chrobry", "król bolesław chrobry|Król Bolesław chrobry|król Bolesław chrobry", "Przydomek (Chrobry) też piszemy wielką literą.", "👑"],
+    ["Który zapis jest poprawny?", "Lubię bawić się z psem Łapą.", "Lubię bawić się z psem łapą.|Lubię bawić się z Psem Łapą.|Lubię bawić się z psem ŁAPĄ.", "Łapa to imię psa: wielka litera. „psem” małą.", "🐕"],
+    // cudzysłów
+    ["Które zdanie jest zapisane poprawnie (w zeszycie)?", "Ostatnio czytaliśmy wiersz „Marzenia”.", "Ostatnio czytaliśmy wiersz Marzenia.|Ostatnio czytaliśmy wiersz „marzenia”.|Ostatnio czytaliśmy „wiersz Marzenia”.", "Tytuł wiersza piszemy w cudzysłowie, a pierwsze słowo tytułu wielką literą.", "„”"],
+    ["Które zdanie z cytatem jest zapisane poprawnie?", "Babcia powtarza: „Kto czyta książki, żyje podwójnie”.", "Babcia powtarza Kto czyta książki, żyje podwójnie.|Babcia powtarza: kto czyta książki, żyje podwójnie.|„Babcia powtarza: Kto czyta książki, żyje podwójnie.”", "Cudze słowa piszemy po dwukropku, w cudzysłowie.", "👵"],
+    ["Kiedy używamy cudzysłowu?", "przy tytułach i cudzych słowach (cytatach)", "przy każdym rzeczowniku|na końcu zdania|przy imionach", "Cudzysłów: tytuły książek, filmów, dzieł sztuki i przytaczane słowa.", "💬"],
+    ["Kiedy możemy użyć kursywy zamiast cudzysłowu?", "gdy piszemy tekst w pliku na komputerze", "gdy piszemy ręcznie w zeszycie|gdy jesteśmy zmęczeni|nigdy", "Kursywa to pochyła czcionka w komputerze.", "💻"],
+    ["Czy można zapisać tytuł w cudzysłowie i jednocześnie kursywą?", "nie, wybieramy jedno z dwóch", "tak, tak trzeba|tak, ale tylko w wierszu|tylko w tytułach filmów", "Jeśli użyjemy kursywy, nie stosujemy już cudzysłowu.", "⚖️"],
+    ["Jak wygląda polski cudzysłów?", "„tak”: pierwszy na dole, drugi na górze", "\"tak\": oba na górze|«tak»: w trójkątach|(tak): w nawiasie", "Mówimy w cudzysłowie, tak jak w rowie: najpierw na dole.", "🕳️"],
+    ["Uzupełnij: Mówimy „w cudzysłowie” tak jak „w…”", "rowie", "domu|lesie|głowie", "Cudzysłów odmienia się tak jak rów: w rowie, w cudzysłowie.", "🚜"],
+    ["Które zdanie jest poprawne?", "Moja siostra lubi film „Epoka lodowcowa”.", "Moja siostra lubi film Epoka lodowcowa.|Moja siostra lubi film „Epoka Lodowcowa”.|Moja siostra lubi „film Epoka lodowcowa”.", "Tytuł filmu w cudzysłowie, wielka litera tylko na początku.", "🦣"]
+  ]);
+
+  const JOBS = [
+    ["autor", "✍️", "wymyśla i pisze tekst książki"],
+    ["tłumacz", "🌍", "przekłada tekst z obcego języka na nasz"],
+    ["redaktor", "🧐", "poprawia tekst, żeby był zrozumiały i bez nieprawdziwych informacji"],
+    ["korektor", "🔍", "sprawdza błędy ortograficzne i interpunkcyjne"],
+    ["ilustrator (grafik)", "🎨", "projektuje wygląd książki i rysuje ilustracje"],
+    ["operator DTP", "🖥️", "układa tekst i obrazki na stronach w komputerze i przygotowuje książkę do druku"],
+    ["drukarz", "🖨️", "obsługuje maszyny, które drukują książki"],
+    ["księgarz", "🛒", "pracuje w księgarni i pomaga wybrać i kupić książkę"],
+    ["bibliotekarz", "📚", "wypożycza i poleca książki, dba o porządek, organizuje spotkania"]
+  ];
+  const ZAWODY = JOBS.map(([n, pic, d]) => ({
+    kind: "Kto to robi?", pic, q: "Kto " + d + "?", c: n,
+    w: shuffle(JOBS.map(j => j[0]).filter(x => x !== n)).slice(0, 3), e: n[0].toUpperCase() + n.slice(1) + " " + d + "."
+  })).concat(mc("Ludzie książki", [
+    ["Kto sprawdza, czy w książce nie ma błędów ortograficznych?", "korektor", "redaktor|drukarz|księgarz", "Korektor szuka błędów ortograficznych i interpunkcyjnych.", "🔍"],
+    ["Co by było, gdyby nie było tłumaczy?", "nie przeczytalibyśmy książek pisarzy z innych krajów", "nie byłoby ilustracji|książki nie miałyby okładek|nie byłoby bibliotek", "Tłumacz przekłada np. Judy Blume z angielskiego na polski.", "🌍"],
+    ["Kto przetłumaczył „Opowieści czwartoklasisty” na polski?", "Aldona Możdżyńska", "Judy Blume|Maria Kabat|Marta H. Milewska", "Judy Blume napisała książkę po angielsku, a Aldona Możdżyńska ją przetłumaczyła.", "📗"],
+    ["Co oznacza skrót DTP?", "przygotowanie publikacji za pomocą komputera", "drukowanie tylko plakatów|dział tłumaczeń polskich|dom twórczości pisarzy", "DTP to po angielsku desktop publishing.", "🖥️"]
+  ]));
+
+  const PLAN = [
+    "Pani Haver dzieli klasę na grupy do projektu „Nasze miasto”.",
+    "Peter, Jimmy i Sheila kupują żółtą tablicę.",
+    "Sheila ustala, że zrobi broszurę, a chłopcy większą część plakatu.",
+    "Bohaterowie wypożyczają z biblioteki siedem książek o transporcie.",
+    "Peter proponuje, żeby w mieście była tylko kolej jednotorowa.",
+    "Sheila dzieli pisanie: chłopcy po pięć stron, ona dziesięć.",
+    "Ustalają, że Sheila przepisze całą pracę, bo ładnie pisze.",
+    "Sheila dopisuje na okładce, że to ona przepisała broszurkę.",
+    "Jimmy grozi, że podrze broszurkę.",
+    "Sheila obiecuje usunąć swoje nazwisko."
+  ];
+
+  const TEXTS = [
+    ["Joanna Kulmowa, „Marzenia”", "wiersz; podmiot mówiący to uczeń, któremu w szkole brakuje miejsca na marzenia"],
+    ["Marta H. Milewska, „Po co nam ta szkoła?”", "tata opowiada chłopcom, że szkoła to „mała szkoła życia”"],
+    ["Judy Blume, „Opowieści czwartoklasisty”", "narrator Peter; projekt o transporcie i autorytarna Sheila"],
+    ["April Stevens, „Figgrotten”", "bohaterka Frances przestaje się zgłaszać, bo inni czują się przy niej gorzej"],
+    ["Krystyna Wodnicka, „W bibliotece”", "wiersz z epitetami: stara prawda, mądra bajka, piękny wiersz"],
+    ["„Misja: biblioteka!”", "jak szukać książek: bibliotekarz, regały, katalog online, sygnatura"],
+    ["„Ludzie książki”", "zawody: autor, tłumacz, redaktor, korektor, ilustrator, operator DTP, drukarz, księgarz, bibliotekarz"],
+    ["K. Sowula, J. Gębal, „Kto wymyślił wakacje?”", "dawniej dzieci pracowały; dziś o wakacjach decyduje MEN"],
+    ["Krzysztof Kochański, „Upiór w szkole”", "narrator Tomek poznaje nową, tajemniczą koleżankę"],
+    ["Czesław Janczarski, „Powitanie”", "dzieci żegnają lato i witają szkołę"]
+  ];
+
+  // ===== helpers =====
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("rozdz2-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("rozdz2-" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  // "text *bold* text" -> nodes, never innerHTML
+  function rich(cls, s) {
+    const e = el("div", cls);
+    s.split("*").forEach((part, i) => { if (part) e.append(i % 2 ? el("b", null, part) : document.createTextNode(part)); });
+    return e;
+  }
+  const plain = s => s.replace(/\*/g, "");
+
+  let ac;
+  function tone(freqs, dur, type) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * dur * .8;
+        o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+      });
+    } catch (e) {}
+  }
+  const ding = () => tone([880, 1320], .16, "sine");
+  const bonk = () => tone([180, 140], .18, "triangle");
+
+  // ===== cheat sheet =====
+  const tbl = document.getElementById("casetbl");
+  CORDER.forEach(k => {
+    const tr = el("tr");
+    tr.append(el("td", null, CASES[k].e + " " + CASES[k].n), el("td", null, CASES[k].q + " " + CASES[k].h), el("td", null, UCZEN[k][0]), el("td", null, UCZEN[k][1]));
+    tbl.append(tr);
+  });
+  const jobs = document.getElementById("jobs");
+  JOBS.forEach(([n, pic, d]) => { const r = el("div"); r.append(el("b", null, pic + " " + n), document.createTextNode(": " + d)); jobs.append(r); });
+  const texts = document.getElementById("texts");
+  TEXTS.forEach(([t, d]) => { const r = el("div"); r.append(el("b", null, t), document.createTextNode(": " + d)); texts.append(r); });
+
+  // ===== tabs =====
+  const tabP = document.getElementById("tab-practice"), tabS = document.getElementById("tab-sheet");
+  const secP = document.getElementById("practice"), secS = document.getElementById("sheet");
+  function showTab(name) {
+    const p = name === "practice";
+    tabP.setAttribute("aria-selected", p); tabS.setAttribute("aria-selected", !p);
+    secP.hidden = !p; secS.hidden = p; store.set("tab", name);
+  }
+  tabP.onclick = () => showTab("practice"); tabS.onclick = () => showTab("sheet");
+
+  // ===== rounds =====
+  const POOLS = { pojecia: POJECIA, teksty: TEKSTY, rzecz: RODZ.concat(EMO), przyp: PRZYP, pis: PIS, zawody: ZAWODY };
+  // Sprawdzian: like the chapter test, a bit of everything
+  const TEST_MIX = [["teksty", 4], ["pojecia", 3], ["rzecz", 2], ["przyp", 2], ["pis", 3], ["zawody", 1]];
+  const ROUNDS = { test: 15, order: 5 };
+  const roundLen = () => ROUNDS[mode] || 10;
+  const ORDER_N = 5;
+  const decks = {};
+  const draw = key => { if (!decks[key] || !decks[key].length) decks[key] = shuffle(POOLS[key]); return decks[key].pop(); };
+  const MODES = ["test", "pojecia", "teksty", "rzecz", "przyp", "pis", "zawody", "order"];
+  let mode = store.get("mode", "test"); if (!MODES.includes(mode)) mode = "test";
+  let state;
+  function newRound() {
+    let qs = [];
+    if (mode === "test") TEST_MIX.forEach(([k, n]) => { for (let i = 0; i < n; i++) qs.push(draw(k)); });
+    else for (let i = 0; i < roundLen(); i++) {
+      if (mode === "order") qs.push({ type: "order", idx: shuffle(PLAN.map((_, j) => j)).slice(0, ORDER_N).sort((a, b) => a - b) });
+      else qs.push(draw(mode));
+    }
+    if (mode === "test") qs = shuffle(qs);
+    state = { qs, n: qs.length, i: 0, res: [], wrong: [] };
+    render();
+  }
+  const modeBtns = document.querySelectorAll("#modes button");
+  const markModes = () => modeBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  modeBtns.forEach(b => b.onclick = () => { mode = b.dataset.mode; store.set("mode", mode); markModes(); newRound(); });
+  markModes();
+
+  const quiz = document.getElementById("quiz");
+  function dotsEl() {
+    const d = el("div", "dots");
+    for (let i = 0; i < state.n; i++) { const s = el("span"); if (i < state.res.length) s.className = state.res[i] ? "ok" : "no"; else if (i === state.i) s.className = "now"; d.append(s); }
+    return d;
+  }
+  function nextBtn() {
+    const b = el("button", "big-btn", state.i === state.n - 1 ? "Wynik →" : "Dalej →"); b.hidden = true;
+    b.onclick = () => { state.i++; state.i >= state.n ? result() : render(); };
+    return b;
+  }
+  function mark(ok, fb, wrongText) {
+    state.res.push(ok);
+    if (ok) { ding(); fb.textContent = pick(["Brawo!", "Super!", "Dobrze!", "Tak jest!", "Ekstra!"]); fb.className = "feedback ok"; }
+    else { bonk(); fb.textContent = "Nie tym razem"; fb.className = "feedback no"; state.wrong.push(wrongText); }
+    quiz.firstChild.replaceWith(dotsEl());
+  }
+
+  function render() {
+    const it = state.qs[state.i];
+    if (it.type === "order") return renderOrder(it);
+    quiz.replaceChildren(dotsEl());
+    const card = el("div", "q");
+    if (it.pic) card.append(el("div", "pic", it.pic));
+    card.append(el("div", "kind", it.kind || "Pytanie"), rich("ask", it.q));
+    if (it.quote) card.append(el("div", "quote", it.quote));
+    const why = el("div", "why"); why.hidden = true; card.append(why);
+    const fb = el("div", "feedback"), next = nextBtn();
+    const isRodzaj = it.type === "rodzaj";
+    const box = el("div", isRodzaj ? "opts row3" : "opts");
+    const options = isRodzaj ? ["m", "ż", "n"] : (it.w.length === 1 ? [it.c, ...it.w].sort() : shuffle([it.c, ...it.w]));
+    let done = false;
+    const label = o => isRodzaj ? GEN[o][0] + " (" + GEN[o][1] + ")" : o;
+    const btns = options.map(o => {
+      const b = el("button", "opt");
+      if (isRodzaj) { b.append(document.createTextNode(GEN[o][0]), el("small", null, GEN[o][1])); }
+      else b.textContent = o;
+      b.onclick = () => {
+        if (done) return; done = true;
+        const ok = o === it.c;
+        btns.forEach(x => x.disabled = true);
+        b.classList.add(ok ? "picked-ok" : "picked-bad");
+        if (!ok) btns[options.indexOf(it.c)].classList.add("show-ok");
+        mark(ok, fb, plain(it.q) + " → " + label(it.c));
+        why.textContent = it.e; why.hidden = false;
+        next.hidden = false; next.focus({ preventScroll: true });
+      };
+      box.append(b); return b;
+    });
+    quiz.append(card, box, fb, next);
+  }
+
+  function renderOrder(it) {
+    quiz.replaceChildren(dotsEl());
+    const card = el("div", "q");
+    card.append(el("div", "pic", "🔢"), el("div", "kind", "„Opowieści czwartoklasisty”"), el("div", "ask", "Stukaj wydarzenia od najwcześniejszego do najpóźniejszego."));
+    const fb = el("div", "feedback"), next = nextBtn(), box = el("div", "opts");
+    const shown = shuffle(it.idx);
+    const picked = [];
+    const slots = shown.map(ix => {
+      const s = el("button", "slot"); const n = el("span", "num", ""); s.append(n, el("span", null, PLAN[ix]));
+      s.onclick = () => {
+        if (s.disabled) return;
+        const at = picked.indexOf(ix);
+        if (at >= 0) picked.splice(at, 1); else picked.push(ix);
+        paint();
+      };
+      box.append(s); return { s, n, ix };
+    });
+    const row = el("div", "row2");
+    const clear = el("button", "big-btn ghost", "Od nowa");
+    const check = el("button", "big-btn", "Sprawdź");
+    row.append(clear, check);
+    clear.onclick = () => { picked.length = 0; paint(); };
+    function paint() {
+      slots.forEach(o => { const at = picked.indexOf(o.ix); o.n.textContent = at >= 0 ? at + 1 : ""; o.s.classList.toggle("picked", at >= 0); });
+      check.disabled = picked.length !== shown.length;
+    }
+    check.onclick = () => {
+      const ok = picked.every((ix, k) => ix === it.idx[k]);
+      slots.forEach(o => { o.s.disabled = true; o.s.classList.remove("picked"); const right = it.idx.indexOf(o.ix); o.s.classList.add(picked.indexOf(o.ix) === right ? "right" : "wrong"); o.n.textContent = right + 1; });
+      it.idx.forEach(ix => box.append(slots.find(o => o.ix === ix).s));
+      row.hidden = true;
+      mark(ok, fb, it.idx.map((ix, k) => (k + 1) + ". " + PLAN[ix]).join("  "));
+      if (!ok) card.append(Object.assign(el("div", "why"), { textContent: "Numery pokazują poprawną kolejność." }));
+      next.hidden = false; next.focus({ preventScroll: true });
+    };
+    paint();
+    quiz.append(card, box, row, fb, next);
+  }
+
+  function result() {
+    const score = state.res.filter(Boolean).length, N = state.n, pct = score / N;
+    const k = "best-" + mode, best = Math.max(store.get(k, 0), score); store.set(k, best);
+    quiz.replaceChildren();
+    const r = el("div", "q result");
+    r.append(el("div", "score", score + " / " + N));
+    r.append(el("div", "msg", pct === 1 ? "Bezbłędnie! 🏆" : pct >= .8 ? "Bardzo dobrze! ⭐" : pct >= .5 ? "Nieźle, jeszcze raz?" : "Zajrzyj do ściągi 🙂"));
+    if (state.wrong.length) {
+      const rev = el("div", "review"); rev.append(el("div", "kind", "Do powtórki"));
+      state.wrong.forEach(w => rev.append(el("div", "row", w)));
+      r.append(rev);
+    }
+    r.append(el("p", "note", "Najlepszy wynik w tym trybie: " + best + " / " + N));
+    const again = el("button", "big-btn", "Jeszcze raz"); again.onclick = newRound;
+    const sheet = el("button", "big-btn ghost", "Ściąga"); sheet.onclick = () => showTab("sheet");
+    quiz.append(r, again, sheet);
+  }
+
+  newRound();
+  showTab(store.get("tab", "practice"));
+})();
+</script>
+
+</body>
+</html>
