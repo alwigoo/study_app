@@ -581,6 +581,13 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: 42px; line-h
     state = { qs, i: 0, res: [], wrong: [] };
     render();
   }
+  // Powtórka: tylko pytania z błędami, w nowej kolejności i z przetasowanymi odpowiedziami – aż wszystko będzie dobrze
+  function retryRound(list) {
+    const qs = shuffle(list).map(q => q.kind === "choice" ? Object.assign({}, q, { opts: shuffle(q.opts) }) : Object.assign({}, q));
+    state = { qs, i: 0, res: [], wrong: [], retry: true };
+    render();
+    quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   const quiz = document.getElementById("quiz");
   function dotsEl() {
@@ -594,7 +601,7 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: 42px; line-h
     const q = state.qs[state.i], N = state.qs.length;
     quiz.replaceChildren(dotsEl());
     const card = el("div", "q");
-    card.append(el("div", "kind", (state.i + 1) + " / " + N + " · " + topicName(q.topic)));
+    card.append(el("div", "kind", (state.retry ? "🔁 Powtórka · " : "") + (state.i + 1) + " / " + N + " · " + topicName(q.topic)));
     if (q.emoji) card.append(el("div", "emoji", q.emoji));
     card.append(el("div", "label", q.label));
     if (q.big) card.append(el("div", "big" + (q.dlg ? " dlg" : ""), q.big));
@@ -638,7 +645,7 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: 42px; line-h
         if (!inp.value.trim()) { inp.focus(); return; }
         const ok = q.accept.some(a => norm(a) === norm(inp.value));
         inp.disabled = true; inp.classList.add(ok ? "ok" : "bad"); check.hidden = true; keys.hidden = true;
-        if (!ok && /ss/.test(norm(inp.value)) && norm(inp.value).replace(/ss/g, "ß") === norm(q.answer)) q.why += " Pamiętaj: ß, nie ss!";
+        if (!ok && /ss/.test(norm(inp.value)) && norm(inp.value).replace(/ss/g, "ß") === norm(q.answer) && !/ss!$/.test(q.why)) q.why += " Pamiętaj: ß, nie ss!";
         finish(ok, inp.value);
       };
       check.onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
@@ -652,13 +659,18 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: 42px; line-h
   function grade(p) { return p === 100 ? "6 (celujący)" : p >= 90 ? "5 (bardzo dobry)" : p >= 75 ? "4 (dobry)" : p >= 50 ? "3 (dostateczny)" : p >= 30 ? "2 (dopuszczający)" : "1 (niedostateczny)"; }
   function result() {
     const N = state.qs.length, score = state.res.filter(Boolean).length, pct = Math.round(score * 100 / N);
-    const k = "best-" + mode, best = Math.max(store.get(k, 0), score); store.set(k, best);
+    const retry = !!state.retry, full = mode === "all" && !retry;
+    let best = 0;
+    if (!retry) { const k = "best-" + mode; best = Math.max(store.get(k, 0), score); store.set(k, best); }
     quiz.replaceChildren();
     const r = el("div", "q result");
+    if (retry) r.append(el("div", "kind", "🔁 Powtórka błędów"));
     r.append(el("div", "score", score + " / " + N));
-    if (mode === "all") r.append(el("div", "grade", "Ocena ≈ " + grade(pct)));
-    r.append(el("div", "msg", pct === 100 ? "Perfekt! 🏆" : pct >= 80 ? "Sehr gut! ⭐" : pct >= 50 ? "Gut! Jeszcze raz?" : "Zajrzyj do ściągi 🙂"));
-    if (mode === "all") {
+    if (full) r.append(el("div", "grade", "Ocena ≈ " + grade(pct)));
+    r.append(el("div", "msg",
+      retry ? (score === N ? "Wszystkie błędy poprawione! 🎉" : "Coraz lepiej! Jeszcze raz te, które nie wyszły 💪")
+            : pct === 100 ? "Perfekt! 🏆" : pct >= 80 ? "Sehr gut! ⭐" : pct >= 50 ? "Gut! Popraw błędy 👇" : "Zajrzyj do ściągi i popraw błędy 🙂"));
+    if (full) {
       const bt = el("div", "bytopic");
       TOPICS.forEach(tp => {
         const idx = state.qs.map((q, i) => q.topic === tp.id ? i : -1).filter(i => i >= 0);
@@ -678,10 +690,16 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: 42px; line-h
       });
       r.append(rev);
     }
-    r.append(el("p", "note", "Najlepszy wynik w tym trybie: " + best + " / " + N + (mode === "all" ? ". Ocena jest tylko orientacyjna." : "")));
-    const again = el("button", "big-btn", "Nowy zestaw pytań"); again.onclick = newRound;
+    if (!retry) r.append(el("p", "note", "Najlepszy wynik w tym trybie: " + best + " / " + N + (full ? ". Ocena jest tylko orientacyjna." : "")));
+    quiz.append(r);
+    const wrongQs = state.wrong.map(w => w.q);
+    if (wrongQs.length) {
+      const fix = el("button", "big-btn", "🔁 Powtórz błędy (" + wrongQs.length + ")"); fix.onclick = () => retryRound(wrongQs);
+      quiz.append(fix);
+    }
+    const again = el("button", "big-btn" + (wrongQs.length ? " ghost" : ""), "Nowy zestaw pytań"); again.onclick = newRound;
     const learn = el("button", "big-btn ghost", "Ściąga"); learn.onclick = () => showTab("learn");
-    quiz.append(r, again, learn);
+    quiz.append(again, learn);
   }
 
   // ================= tabs =================
