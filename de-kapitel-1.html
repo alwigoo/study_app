@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Hallo! Ich bin… – sprawdzian z niemieckiego</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#EEF3FA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>.home-link{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-family:"Lexend",system-ui,sans-serif;font-size:14px;color:var(--muted,#5B6785);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#D6DEEC);background:var(--card,#FFFFFF)}.home-link:focus-visible{outline:3px solid var(--muted,#5B6785);outline-offset:2px}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lexend:wght@400;600&display=swap">
+<style>
+/* Same family as liczby-de.html: one phone column, German = warm gold accent */
+:root {
+  --bg: #EEF3FA; --card: #FFFFFF; --ink: #1B2540; --muted: #5B6785; --line: #D6DEEC;
+  --de: #A06A00; --de-soft: #FBF0D6;
+  --ok: #1E8A5F; --ok-soft: #DDF3E8;
+  --bad: #D0392F; --bad-soft: #FBE3E1;
+  --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Lexend", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121827; --card: #1C2438; --ink: #EDF1F9; --muted: #9AA6C2; --line: #2C3752;
+    --de: #F2C14E; --de-soft: #3A2E12; --ok: #4FCB95; --ok-soft: #173327; --bad: #FF7A70; --bad-soft: #3B1D1D;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.45; padding-inline: 16px; -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--de); outline-offset: 2px; }
+.app { max-width: 520px; margin: 0 auto; padding-block: 14px 40px; display: flex; flex-direction: column; gap: 16px; }
+header { display: flex; flex-direction: column; gap: 2px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: 42px; line-height: 1; margin: 0; color: var(--de); }
+.note { color: var(--muted); font-size: 14px; margin: 0; }
+.warn { background: var(--bad-soft); color: var(--bad); border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px; gap: 4px; }
+.tabs button { font-family: var(--font-display); font-weight: 800; font-size: 20px; padding: 8px 0 6px; border-radius: 12px; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+
+.speed { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.speed button { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+.speed button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* ---------- Ściąga ---------- */
+.learn { display: flex; flex-direction: column; gap: 12px; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump a { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.sec { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 12px; }
+.sec h2 { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.1; margin: 0 4px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; text-align: left; width: 100%; background: var(--bg); }
+.row .w { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.15; color: var(--de); }
+.row .p { font-size: 15px; }
+.row .s { font-size: 13px; color: var(--muted); }
+.row .spk { font-size: 20px; }
+.row.playing, .letter.playing { border-color: var(--de); background: var(--de-soft); }
+.tip { background: var(--de-soft); border-radius: 14px; padding: 10px 12px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+.tip b { font-family: var(--font-display); font-size: 18px; }
+.tables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tbl { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15px; background: var(--bg); }
+.tbl .h { background: var(--de); color: var(--bg); font-family: var(--font-display); font-weight: 800; font-size: 18px; padding: 4px 10px 2px; }
+.tbl .h small { font-family: var(--font-body); font-weight: 400; font-size: 12px; display: block; margin-top: -2px; }
+.tbl div.r { padding: 3px 10px; border-top: 1px solid var(--line); }
+.tbl b { color: var(--de); }
+.letters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.letter { border: 1px solid var(--line); border-radius: 12px; padding: 6px 0 4px; background: var(--bg); display: flex; flex-direction: column; align-items: center; }
+.letter b { font-family: var(--font-display); font-size: 24px; line-height: 1; }
+.letter span { font-size: 11px; color: var(--muted); }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.nums .row { grid-template-columns: 30px minmax(0, 1fr); padding: 6px 8px; gap: 6px; }
+.nums .row .n { font-family: var(--font-display); font-weight: 800; font-size: 20px; text-align: center; }
+.nums .row .w { font-size: 18px; overflow-wrap: anywhere; }
+.link-btn { display: block; text-align: center; padding: 10px; border-radius: 14px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
+
+/* ---------- Sprawdzian ---------- */
+.modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.modes button { font-size: 14px; padding: 7px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.modes button[aria-pressed="true"] { background: var(--de); border-color: var(--de); color: var(--bg); font-weight: 600; }
+.modes button.full { width: 100%; font-family: var(--font-display); font-weight: 800; font-size: 19px; padding: 9px 13px 7px; }
+
+.dots { display: flex; gap: 4px; }
+.dots span { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+.dots span.ok { background: var(--ok); } .dots span.no { background: var(--bad); } .dots span.now { background: var(--muted); }
+
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.q .kind { font-size: 13px; font-weight: 600; letter-spacing: .3px; color: var(--muted); }
+.q .emoji { font-size: 52px; line-height: 1.1; }
+.q .label { font-size: 17px; }
+.q .big { font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1.15; color: var(--de); white-space: pre-line; }
+.q .big.dlg { font-size: 24px; text-align: left; align-self: stretch; color: var(--ink); }
+.q .hint { font-size: 14px; color: var(--muted); }
+.play { width: 88px; height: 88px; border-radius: 50%; background: var(--de); color: var(--bg); font-size: 36px; display: grid; place-items: center; }
+.play.playing { transform: scale(1.06); }
+.slow { font-size: 14px; color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+
+.q .opts, .q .type { align-self: stretch; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opts.one { grid-template-columns: 1fr; }
+.opt { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.15; padding: 13px 10px 10px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); overflow-wrap: anywhere; }
+.opts.one .opt { font-size: 21px; text-align: left; padding: 11px 14px 9px; }
+.opt.pl { font-family: var(--font-body); font-weight: 600; font-size: 17px; }
+.opt:disabled { opacity: .45; cursor: default; }
+.opt.picked-ok, .opt.show-ok { opacity: 1; border-color: var(--ok); background: var(--ok-soft); }
+.opt.picked-bad { opacity: 1; border-color: var(--bad); background: var(--bad-soft); }
+
+.type { display: flex; flex-direction: column; gap: 8px; }
+.type input { width: 100%; font-family: var(--font-display); font-weight: 800; font-size: 28px; text-align: center; padding: 10px 12px 6px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); }
+.type input.ok { border-color: var(--ok); background: var(--ok-soft); }
+.type input.bad { border-color: var(--bad); background: var(--bad-soft); }
+.keys { display: flex; gap: 8px; justify-content: center; }
+.keys button { font-family: var(--font-display); font-weight: 800; font-size: 24px; width: 54px; padding: 6px 0 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+
+.why { width: 100%; background: var(--de-soft); border-radius: 14px; padding: 10px 12px; font-size: 15px; text-align: left; }
+.why b { font-family: var(--font-display); font-size: 19px; }
+.feedback { min-height: 28px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 22px; }
+.feedback.ok { color: var(--ok); } .feedback.no { color: var(--bad); }
+.big-btn { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 21px; padding: 11px 16px 9px; border-radius: 16px; background: var(--ink); color: var(--bg); width: 100%; }
+.big-btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.result .score { font-family: var(--font-display); font-weight: 800; font-size: 60px; line-height: 1; font-variant-numeric: tabular-nums; }
+.result .grade { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--de); }
+.result .msg { font-family: var(--font-display); font-weight: 800; font-size: 24px; }
+.bytopic { width: 100%; display: flex; flex-direction: column; gap: 4px; text-align: left; font-size: 15px; }
+.bytopic div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 3px 0; }
+.review { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.review .rv { border-bottom: 1px solid var(--line); padding-bottom: 6px; font-size: 15px; }
+.review .rv .qq { color: var(--muted); }
+.review .rv b { font-family: var(--font-display); font-size: 19px; color: var(--ok); }
+</style>
+
+<div class="app">
+  <a class="home-link" href="index.html">← Strona główna</a>
+  <header>
+    <div class="eyebrow">Niemiecki · Kapitel 1</div>
+    <h1>Hallo! Ich bin…</h1>
+    <p class="note">Sprawdzian z rozdziału 1: powitania, Wie geht's?, pytania, heißen i sein, liczby, literowanie.</p>
+  </header>
+  <div class="warn" id="voice-warn" hidden></div>
+
+  <nav class="tabs" role="tablist">
+    <button id="tab-learn" role="tab" aria-selected="true">Ściąga</button>
+    <button id="tab-test" role="tab" aria-selected="false">Sprawdzian</button>
+  </nav>
+
+  <section id="learn" class="learn">
+    <div class="speed">Tempo czytania:
+      <button data-rate="0.55">wolno</button><button data-rate="0.8">normalnie</button>
+    </div>
+    <nav class="jump" id="jump"></nav>
+    <div id="sections" class="learn"></div>
+    <p class="note">Wymowa po polsku (≈) jest tylko w przybliżeniu. Najlepiej słuchać 🔊.</p>
+  </section>
+
+  <section id="test" hidden style="flex-direction:column;gap:14px">
+    <div class="modes" id="modes"></div>
+    <div id="quiz" style="display:flex;flex-direction:column;gap:14px"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  // ================= DATA (podręcznik, Kapitel 1, s. 14–24) =================
+  const GREET = [
+    { de: "Hallo!", pl: "Cześć! (na powitanie)", s: "halo", g: "hi" },
+    { de: "Hey!", pl: "Cześć! (na powitanie)", s: "hej", g: "hi" },
+    { de: "Hi!", pl: "Cześć! (na powitanie)", s: "haj", g: "hi" },
+    { de: "Guten Morgen!", pl: "Dzień dobry! (rano)", s: "guten morgen", g: "morning" },
+    { de: "Guten Tag!", pl: "Dzień dobry!", s: "guten tak", g: "day" },
+    { de: "Guten Abend!", pl: "Dobry wieczór!", s: "guten abent", g: "evening" },
+    { de: "Tschüss!", pl: "Cześć! (na pożegnanie)", s: "czys", g: "bye" },
+    { de: "Auf Wiedersehen!", pl: "Do widzenia!", s: "auf widerzejen", g: "bye2" },
+    { de: "Gute Nacht!", pl: "Dobranoc!", s: "gute nacht", g: "night" }
+  ];
+  const FEEL = [
+    { de: "sehr gut", pl: "bardzo dobrze", e: "😄", s: "zer gut" },
+    { de: "gut", pl: "dobrze", e: "🙂", s: "gut" },
+    { de: "so lala", pl: "tak sobie", e: "😐", s: "zo lala" },
+    { de: "schlecht", pl: "źle", e: "🙁", s: "szlecht" },
+    { de: "sehr schlecht", pl: "bardzo źle", e: "😢", s: "zer szlecht" }
+  ];
+  const FEEL_PHRASES = [
+    { de: "Wie geht's?", pl: "Jak się masz?", s: "wi gejc" },
+    { de: "Und wie geht's dir?", pl: "A jak ty się masz?", s: "und wi gejc dir" },
+    { de: "Und dir?", pl: "A ty?", s: "und dir" },
+    { de: "Danke, gut.", pl: "Dziękuję, dobrze.", s: "danke, gut" },
+    { de: "Auch gut, danke!", pl: "Też dobrze, dziękuję!", s: "auch gut, danke" },
+    { de: "leider", pl: "niestety", s: "lajder" },
+    { de: "Oh nein!", pl: "O nie!", s: "o najn" }
+  ];
+  const QUESTIONS = [
+    { de: "Wer bist du?", pl: "Kim jesteś?", s: "wer bist du", eq: "name" },
+    { de: "Wer ist das?", pl: "Kto to jest?", s: "wer ist das" },
+    { de: "Wie heißt du?", pl: "Jak się nazywasz?", s: "wi hajst du", eq: "name" },
+    { de: "Wie ist dein Name?", pl: "Jak się nazywasz? (Jak masz na imię?)", s: "wi ist dajn name", eq: "name" },
+    { de: "Wie ist dein Familienname?", pl: "Jak brzmi twoje nazwisko?", s: "wi ist dajn familjenname" },
+    { de: "Wie alt bist du?", pl: "Ile masz lat?", s: "wi alt bist du" },
+    { de: "Wie ist deine Telefonnummer?", pl: "Jaki jest twój numer telefonu?", s: "wi ist dajne telefonnumer" },
+    { de: "Wie bitte?", pl: "Co proszę? (powtórz)", s: "wi bite" },
+    { de: "Wie buchstabiert man das?", pl: "Jak to się literuje?", s: "wi buchsztabirt man das" },
+    { de: "Wie heißt du noch mal?", pl: "Jak się nazywasz? (powiedz jeszcze raz)", s: "wi hajst du noch mal", eq: "name" },
+    { de: "Entschuldigung!", pl: "Przepraszam!", s: "entszuldigung" }
+  ];
+  const INTRO = [
+    { de: "Ich heiße Anna.", pl: "Nazywam się Anna.", s: "ich hajse ana" },
+    { de: "Ich bin Jonas.", pl: "Jestem Jonas.", s: "ich bin jonas" },
+    { de: "Mein Name ist Ina Braun.", pl: "Nazywam się Ina Braun.", s: "majn name ist ina braun" },
+    { de: "Ich bin 10 Jahre alt.", pl: "Mam 10 lat.", s: "ich bin cen jare alt" },
+    { de: "Meine Handynummer ist …", pl: "Mój numer komórki to…", s: "majne hendinumer ist" },
+    { de: "Das ist Finn. Er ist mein Freund.", pl: "To jest Finn. On jest moim przyjacielem.", s: "das ist fin. er ist majn frojnd" },
+    { de: "Das ist Lea. Sie ist meine Freundin.", pl: "To jest Lea. Ona jest moją przyjaciółką.", s: "das ist lea. zi ist majne frojndin" },
+    { de: "Das ist Plato, mein Hund.", pl: "To jest Plato, mój pies.", s: "das ist plato, majn hund" }
+  ];
+  const NUMS = [
+    "null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",
+    "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn", "zwanzig"
+  ];
+  // German letter names, written so that a German voice reads them correctly
+  const LETTERS = {
+    A: ["A", "a"], B: ["Be", "be"], C: ["Ze", "ce"], D: ["De", "de"], E: ["E", "e"], F: ["Eff", "ef"], G: ["Ge", "ge"],
+    H: ["Ha", "ha"], I: ["I", "i"], J: ["Jott", "jot"], K: ["Ka", "ka"], L: ["Ell", "el"], M: ["Emm", "em"], N: ["Enn", "en"],
+    O: ["O", "o"], P: ["Pe", "pe"], Q: ["Ku", "ku"], R: ["Err", "er"], S: ["Ess", "es"], T: ["Te", "te"], U: ["U", "u"],
+    V: ["Fau", "fau"], W: ["We", "we"], X: ["Iks", "iks"], Y: ["Ypsilon", "ypsilon"], Z: ["Zett", "cet"],
+    "Ä": ["Ä", "e"], "Ö": ["Ö", "ö"], "Ü": ["Ü", "ü"], "ß": ["Eszett", "es-cet"]
+  };
+  const NAMES = ["Max", "Jonas", "Lea", "Anna", "Finn", "Plato", "Sven", "Mia", "Fuchs", "Lange", "Jäger", "Müller", "Weiß", "König", "Schulze", "Braun"];
+
+  // ================= helpers =================
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("de-k1-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("de-k1-" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const uniq = a => [...new Set(a)];
+  // "Weiß".toUpperCase() is "WEISS" – keep ß as a letter of its own
+  function lettersOf(name) { return [...name].map(ch => ch === "ß" ? "ß" : ch.toUpperCase()); }
+  const spellOut = name => lettersOf(name).map(ch => (LETTERS[ch] || [ch])[0]).join(", ");
+
+  // ================= speech =================
+  const synth = window.speechSynthesis;
+  const warn = document.getElementById("voice-warn");
+  let voice = null, rate = store.get("rate", 0.8);
+  function pickVoice() {
+    if (!synth) return;
+    const vs = synth.getVoices(); if (!vs.length) return;
+    const de = vs.filter(v => /^de([-_]|$)/i.test(v.lang));
+    const pref = list => list.find(v => /natural|enhanced|premium|google/i.test(v.name)) || list[0];
+    voice = pref(de.filter(v => /de[-_]de/i.test(v.lang))) || pref(de) || null;
+    if (!voice) { warn.textContent = "Na tym urządzeniu nie ma niemieckiego głosu. Doinstaluj go w ustawieniach (Mowa / Zamiana tekstu na mowę)."; warn.hidden = false; } else warn.hidden = true;
+  }
+  if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener("voiceschanged", pickVoice); else synth.onvoiceschanged = pickVoice; }
+  else { warn.textContent = "Ta przeglądarka nie umie czytać na głos. Spróbuj w Chrome albo Safari."; warn.hidden = false; }
+  let playing = null;
+  function speak(text, node, r) {
+    if (!synth) return;
+    synth.cancel();
+    if (playing) playing.classList.remove("playing");
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice;
+    u.lang = voice ? voice.lang : "de-DE"; u.rate = r || rate;
+    playing = node || null; if (node) node.classList.add("playing");
+    u.onend = u.onerror = () => { if (node) node.classList.remove("playing"); };
+    setTimeout(() => synth.speak(u), 40);
+  }
+  let ac;
+  function tone(freqs, dur, type) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * dur * .8;
+        o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+      });
+    } catch (e) {}
+  }
+  const ding = () => tone([880, 1320], .16, "sine");
+  const bonk = () => tone([180, 140], .18, "triangle");
+
+  // ================= ŚCIĄGA =================
+  const secs = document.getElementById("sections"), jump = document.getElementById("jump");
+  function section(id, title) {
+    const s = el("section", "sec"); s.id = id; s.append(el("h2", null, title)); secs.append(s);
+    const a = el("a", null, title); a.href = "#" + id; jump.append(a);
+    return s;
+  }
+  function rowBtn(x, extra) {
+    const b = el("button", "row");
+    const mid = el("span");
+    mid.append(el("div", "w", (extra ? extra + " " : "") + x.de), el("div", "p", x.pl));
+    if (x.s) mid.append(el("div", "s", "≈ " + x.s));
+    b.append(mid, el("span", "spk", "🔊"));
+    b.onclick = () => speak(x.de, b);
+    return b;
+  }
+  function tip(html) { const t = el("div", "tip"); t.innerHTML = html; return t; }
+
+  let s = section("s-hi", "👋 Hallo & Tschüss");
+  s.append(el("div", "s", "Powitanie"));
+  GREET.filter(x => !/bye|night/.test(x.g)).forEach(x => s.append(rowBtn(x)));
+  s.append(el("div", "s", "Pożegnanie"));
+  GREET.filter(x => /bye|night/.test(x.g)).forEach(x => s.append(rowBtn(x)));
+  s.append(tip("<div>Polskie <b>Cześć!</b> ma dwa niemieckie odpowiedniki: <b>Hallo! / Hey! / Hi!</b> tylko na powitanie, <b>Tschüss!</b> tylko na pożegnanie.</div>"));
+  s.append(tip("<div><b>Czy wiesz?</b> Na południu Niemiec i w Austrii mówią <b>Grüß Gott!</b>, w Austrii też <b>Servus!</b>, a w Szwajcarii <b>Hoi!</b> Na pożegnanie: <b>Tschüss!</b> (zwykłe), <b>Baba!</b>, <b>Ade!</b> (serdeczne).</div>"));
+
+  s = section("s-feel", "🙂 Wie geht's?");
+  FEEL_PHRASES.forEach(x => s.append(rowBtn(x)));
+  FEEL.forEach(x => s.append(rowBtn(x, x.e)));
+  s.append(tip("<div>Najpierw dziękujemy, potem mówimy, jak się czujemy: <b>Danke, sehr gut!</b> Można też odwrotnie: <b>Sehr gut, danke!</b></div><div>Gdy jest źle: <b>Leider schlecht.</b> = Niestety źle.</div>"));
+
+  s = section("s-q", "❓ Pytania");
+  QUESTIONS.forEach(x => s.append(rowBtn(x)));
+  s.append(tip("<div>Pytania szczegółowe zaczynają się od słowa na <b>W</b>: <b>wer</b> = kto, <b>wie</b> = jak. To słowo stoi zawsze na początku pytania.</div>"));
+
+  s = section("s-me", "🙋 Przedstawiam się");
+  INTRO.forEach(x => s.append(rowBtn(x)));
+  s.append(tip("<div><b>mein</b> Freund = mój przyjaciel (chłopak), <b>meine</b> Freundin = moja przyjaciółka (dziewczyna).</div>"));
+
+  s = section("s-gr", "📐 Gramatyka");
+  const tables = el("div", "tables");
+  tables.innerHTML =
+    '<div class="tbl"><div class="h">zaimki</div><div class="r">ich – ja</div><div class="r">du – ty</div><div class="r">er – on</div><div class="r">sie – ona</div></div>' +
+    '<div class="tbl"><div class="h">heißen<small>nazywać się</small></div><div class="r">ich heiß<b>e</b></div><div class="r">du heiß<b>t</b></div><div class="r">er heiß<b>t</b></div><div class="r">sie heiß<b>t</b></div></div>' +
+    '<div class="tbl"><div class="h">sein<small>być</small></div><div class="r">ich <b>bin</b></div><div class="r">du <b>bist</b></div><div class="r">er <b>ist</b></div><div class="r">sie <b>ist</b></div></div>';
+  s.append(tables);
+  [["ich heiße, du heißt, er heißt, sie heißt", "heißen"], ["ich bin, du bist, er ist, sie ist", "sein"]].forEach(([t]) => {
+    const b = el("button", "row"); const m = el("span"); m.append(el("div", "w", t)); b.append(m, el("span", "spk", "🔊")); b.onclick = () => speak(t, b); s.append(b);
+  });
+  s.append(tip("<div><b>heißen</b> = temat <b>heiß-</b> + końcówka: ich heiß<b>e</b>, du/er/sie heiß<b>t</b>. Pisz <b>ß</b>!</div><div><b>sein</b> jest nieregularny – trzeba go znać na pamięć.</div><div>Po niemiecku <b>nie pomijamy zaimka</b>: <b>Ich</b> heiße Jakob. (po polsku: Nazywam się Franek.)</div>"));
+
+  s = section("s-abc", "🔤 Alfabet");
+  const grid = el("div", "letters");
+  Object.keys(LETTERS).forEach(L => {
+    const b = el("button", "letter"); b.append(el("b", null, L), el("span", null, LETTERS[L][1]));
+    b.onclick = () => speak(LETTERS[L][0], b); grid.append(b);
+  });
+  s.append(grid);
+  const sp = { de: "Wie buchstabiert man das? – F-U-C-H-S", pl: "Jak to się literuje? – F-U-C-H-S", s: "ef, u, ce, ha, es" };
+  const spb = rowBtn(sp); spb.onclick = () => speak("Wie buchstabiert man das? " + spellOut("Fuchs"), spb); s.append(spb);
+  s.append(tip("<div>Uwaga na litery: <b>E</b> = „e”, <b>I</b> = „i”, <b>J</b> = „jot”, <b>V</b> = „fau”, <b>W</b> = „we”, <b>Z</b> = „cet”, <b>C</b> = „ce”.</div><div>W Szwajcarii nie piszą <b>ß</b>, tylko <b>ss</b>: Fussball.</div>"));
+
+  s = section("s-num", "🔢 Liczby 0–20");
+  const ng = el("div", "nums");
+  NUMS.forEach((w, n) => { const b = el("button", "row"); b.append(el("span", "n", n), el("span", "w", w)); b.onclick = () => speak(w, b); ng.append(b); });
+  s.append(ng);
+  s.append(tip("<div>Pułapki: <b>sechzehn</b> (bez s), <b>siebzehn</b> (bez en), <b>zwölf</b>, <b>fünf</b>.</div><div><b>Wie alt bist du?</b> – Ich bin 10 (Jahre alt). Numer telefonu mówimy cyfra po cyfrze: 0-1-7-2…</div>"));
+  const more = el("a", "link-btn", "🥨 Więcej ćwiczeń z liczb →"); more.href = "liczby-de.html"; s.append(more);
+
+  const speedBtns = document.querySelectorAll(".speed button");
+  const markSpeed = () => speedBtns.forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.rate) === rate));
+  speedBtns.forEach(b => b.onclick = () => { rate = Number(b.dataset.rate); store.set("rate", rate); markSpeed(); });
+  markSpeed();
+
+  // ================= QUESTION GENERATORS =================
+  // q = { topic, kind: "choice"|"type", label, emoji?, big?, dlg?, audio?, opts?, answer, plOpts?, why, accept? }
+  function C(topic, o, answer, distract, why) {
+    const opts = shuffle([answer, ...shuffle(uniq(distract).filter(d => d !== answer)).slice(0, 3)]);
+    return Object.assign({ topic, kind: "choice", answer, opts, why }, o);
+  }
+  function T(topic, o, answer, why, accept) { return Object.assign({ topic, kind: "type", answer, why, accept: accept || [answer] }, o); }
+
+  const TOPICS = [
+    { id: "hi", name: "👋 Powitania", make: makeGreet },
+    { id: "feel", name: "🙂 Wie geht's?", make: makeFeel },
+    { id: "q", name: "❓ Pytania", make: makeQuestions },
+    { id: "gr", name: "📐 heißen i sein", make: makeGrammar },
+    { id: "num", name: "🔢 Liczby", make: makeNumbers },
+    { id: "abc", name: "🔤 Literowanie", make: makeSpell }
+  ];
+  const topicName = id => TOPICS.find(t => t.id === id).name;
+
+  function makeGreet() {
+    const t = "hi", all = GREET.map(x => x.de), qs = [];
+    const SIT = [
+      ["☀️🥣", "Rano przy śniadaniu witasz tatę.", "Guten Morgen!", ["hi", "day"]],
+      ["🌙🛏️", "Idziesz spać. Co mówisz mamie?", "Gute Nacht!", ["evening"]],
+      ["📺🌆", "Wieczorem prezenter w telewizji wita widzów.", "Guten Abend!", ["hi", "day"]],
+      ["👩‍🏫", "W południe pani Müller wchodzi do klasy. Co mówią dzieci?", "Guten Tag!", ["hi", "morning"]],
+      ["⚽🙋", "Spotykasz kolegę na boisku.", "Hallo!", ["hi", "day", "morning"]],
+      ["🎒🚪", "Wychodzisz do szkoły i żegnasz mamę.", "Tschüss!", ["bye2"]],
+      ["🏪👵", "Wychodzisz ze sklepu i żegnasz starszą panią.", "Auf Wiedersehen!", ["bye"]],
+      ["🛹🐕", "Wpadłeś na kogoś na deskorolce. Co mówisz?", "Entschuldigung!", []]
+    ];
+    SIT.forEach(([e, txt, a, not]) => {
+      const g = GREET.find(x => x.de === a);
+      const dis = g ? GREET.filter(x => x.de !== a && !not.includes(x.g)).map(x => x.de) : ["Gute Nacht!", "Guten Abend!", "Tschüss!", "Wie geht's?"];
+      qs.push(C(t, { label: txt + " Co powiesz?", emoji: e }, a, dis, a + " = " + (g ? g.pl : "Przepraszam!")));
+    });
+    GREET.filter(x => x.g !== "hi" || x.de === "Hallo!").forEach(x => {
+      const dis = GREET.filter(y => y.g !== x.g && !(x.g === "hi" && y.g === "bye") && !(x.g === "bye" && y.g === "hi")).map(y => y.de);
+      qs.push(C(t, { label: "Jak to powiesz po niemiecku?", big: x.pl.replace(" (na powitanie)", "").replace(" (na pożegnanie)", "") + (x.g === "hi" ? " 👋 (na powitanie)" : x.g === "bye" ? " 👋 (na pożegnanie)" : "") }, x.de, dis, x.de + " = " + x.pl));
+    });
+    GREET.filter(x => x.g !== "hi" || x.de === "Hallo!").forEach(x => {
+      const dis = GREET.filter(y => y.g !== x.g).map(y => y.pl);
+      qs.push(C(t, { label: "Posłuchaj. Co to znaczy?", audio: x.de, plOpts: true }, x.pl, dis, x.de + " = " + x.pl));
+    });
+    qs.push(C(t, { label: "Które mówimy TYLKO na pożegnanie?" }, "Tschüss!", ["Hallo!", "Hey!", "Hi!", "Guten Tag!"], "Tschüss! = cześć przy pożegnaniu. Hallo/Hey/Hi – tylko na powitanie."));
+    qs.push(C(t, { label: "Które mówimy TYLKO na powitanie?" }, pick(["Hallo!", "Hey!", "Hi!"]), ["Tschüss!", "Auf Wiedersehen!", "Gute Nacht!"], "Hallo! / Hey! / Hi! – tylko na powitanie."));
+    qs.push(C(t, { label: "Jesteś w Austrii 🏔️. Jak ktoś może cię przywitać?" }, "Servus!", ["Gute Nacht!", "Tschüss!", "Danke!"], "W Austrii mówią Servus! albo Grüß Gott!"));
+    return qs;
+  }
+
+  function makeFeel() {
+    const t = "feel", qs = [];
+    FEEL.forEach(x => {
+      qs.push(C(t, { label: "Zastąp buźkę słowem", emoji: x.e, big: "> Wie geht's?\n> " + x.e + ", danke!", dlg: true }, x.de, FEEL.map(y => y.de), x.e + " = " + x.de + " (" + x.pl + ")"));
+      qs.push(C(t, { label: "Posłuchaj. Jak on się czuje?", audio: "Danke, " + x.de + "." , plOpts: true }, x.e + " " + x.pl, FEEL.map(y => y.e + " " + y.pl), x.de + " = " + x.pl));
+      qs.push(T(t, { label: "Napisz po niemiecku", emoji: x.e, big: x.pl }, x.de, x.e + " = " + x.de));
+    });
+    FEEL_PHRASES.forEach(x => {
+      qs.push(C(t, { label: "Co to znaczy?", big: x.de, plOpts: true }, x.pl, FEEL_PHRASES.map(y => y.pl), x.de + " = " + x.pl));
+    });
+    qs.push(C(t, { label: "Kolega mówi: „Sehr gut, danke! Und dir?” Też czujesz się dobrze. Co odpowiesz?", emoji: "😊" }, "Auch gut, danke!", ["Oh nein!", "Gute Nacht!", "Wie bitte?"], "Auch gut, danke! = Też dobrze, dziękuję!"));
+    qs.push(C(t, { label: "Fabian ma katar. Co odpowie na „Wie geht's?”", emoji: "🤧🛏️" }, "Leider schlecht.", ["Sehr gut, danke!", "Guten Morgen!", "Ich bin 10."], "Leider schlecht. = Niestety źle."));
+    qs.push(C(t, { label: "Fabian pisze: „Leider so lala…”. Co odpisują Mia i Lukas?", emoji: "📱" }, "Oh nein!", ["Super!", "Tschüss!", "Ich heiße Mia."], "Oh nein! = O nie!"));
+    qs.push(C(t, { label: "Jak zapytasz: „A jak ty się masz?”" }, "Und wie geht's dir?", ["Wie alt bist du?", "Wer bist du?", "Wie heißt du?"], "Und wie geht's dir? (krócej: Und dir?)"));
+    return qs;
+  }
+
+  const PAIRS = [
+    { q: "Wie heißt du?", a: "Ich heiße Max.", f: "person" },
+    { q: "Wie ist dein Name?", a: "Mein Name ist Ina Braun.", f: "person" },
+    { q: "Wer bist du?", a: "Ich bin Jonas.", f: "person" },
+    { q: "Wie heißt er?", a: "Er heißt Jan Löscher.", f: "person" },
+    { q: "Wie heißt sie?", a: "Sie heißt Lenka.", f: "person" },
+    { q: "Wer ist das?", a: "Das ist Plato, mein Hund.", f: "person" },
+    { q: "Wie alt bist du?", a: "Ich bin 11 Jahre alt.", f: "age" },
+    { q: "Wie ist deine Telefonnummer?", a: "0172 45 84 35 92.", f: "tel" },
+    { q: "Wie geht's?", a: "Danke, sehr gut!", f: "feel" },
+    { q: "Wie buchstabiert man das?", a: "P-L-A-T-O.", f: "spell" },
+    { q: "Wie ist dein Familienname?", a: "Fuchs.", f: "person" }
+  ];
+  function makeQuestions() {
+    const t = "q", qs = [];
+    QUESTIONS.forEach(x => {
+      const dis = QUESTIONS.filter(y => y !== x && !(x.eq && x.eq === y.eq)).map(y => y.de);
+      qs.push(C(t, { label: "Jak to powiesz po niemiecku?", big: x.pl }, x.de, dis, x.de + " = " + x.pl));
+      const disPl = QUESTIONS.filter(y => y !== x && !(x.eq && x.eq === y.eq)).map(y => y.pl);
+      qs.push(C(t, { label: "Posłuchaj. Co to znaczy?", audio: x.de, plOpts: true }, x.pl, disPl, x.de + " = " + x.pl));
+    });
+    PAIRS.forEach(p => {
+      const others = PAIRS.filter(o => o.f !== p.f);
+      qs.push(C(t, { label: "Ktoś pyta. Wybierz dobrą odpowiedź.", big: p.q }, p.a, others.map(o => o.a), p.q + " → " + p.a));
+      qs.push(C(t, { label: "Do której odpowiedzi pasuje pytanie? Wybierz pytanie.", big: "– " + p.a }, p.q, others.map(o => o.q), p.q + " → " + p.a));
+    });
+    qs.push(C(t, { label: "Jak brzmi pytanie?", big: "Wie …? – 0163 75 76 43" }, "Wie ist deine Telefonnummer?", ["Wie alt bist du?", "Wie heißt du?", "Wie geht's?"], "Numer telefonu → Wie ist deine Telefonnummer?"));
+    qs.push(C(t, { label: "Jak brzmi pytanie?", big: "Wie …? – 11." }, "Wie alt bist du?", ["Wie ist deine Telefonnummer?", "Wer bist du?", "Wie geht's?"], "Wiek → Wie alt bist du?"));
+    qs.push(C(t, { label: "Nie dosłyszałeś imienia kolegi. Co mówisz?", emoji: "🙉" }, "Entschuldigung, wie heißt du noch mal?", ["Wie alt bist du?", "Gute Nacht!", "Wer ist das?"], "Wie heißt du noch mal? = Jak się nazywasz? (powiedz jeszcze raz)"));
+    qs.push(C(t, { label: "Chcesz, żeby kolega przeliterował swoje nazwisko.", emoji: "🔤" }, "Wie buchstabiert man das?", ["Wie geht's?", "Wer ist das?", "Wie alt bist du?"], "Wie buchstabiert man das? = Jak to się literuje?"));
+    qs.push(C(t, { label: "Pokazujesz zdjęcie i pytasz, kto to jest.", emoji: "🖼️❓" }, "Wer ist das?", ["Wer bist du?", "Wie geht's?", "Wie bitte?"], "Wer ist das? = Kto to jest?"));
+    return qs;
+  }
+
+  function makeGrammar() {
+    const t = "gr", qs = [];
+    const PRON = [
+      ["___ heiße Hania.", "🙋‍♀️ ja", "Ich", ["Ich", "Du", "Er", "Sie"]],
+      ["Wie heißt ___?", "👉 ty", "du", ["ich", "du", "er", "sie"]],
+      ["___ heißt Kacper.", "👦 on", "Er", ["Ich", "Du", "Er", "Sie"]],
+      ["___ heißt Lenka.", "👧 ona", "Sie", ["Ich", "Du", "Er", "Sie"]],
+      ["___ bin 10 Jahre alt.", "🙋 ja", "Ich", ["Ich", "Du", "Er", "Sie"]],
+      ["Wer bist ___?", "👉 ty", "du", ["ich", "du", "er", "sie"]],
+      ["Das ist Finn. ___ ist mein Freund.", "👦 on", "Er", ["Ich", "Du", "Er", "Sie"]],
+      ["Das ist Lea. ___ ist meine Freundin.", "👧 ona", "Sie", ["Ich", "Du", "Er", "Sie"]]
+    ];
+    PRON.forEach(([s, h, a, o]) => qs.push(C(t, { label: "Wstaw zaimek", big: s, hint: h }, a, o, s.replace("___", a))));
+    [["ja", "ich"], ["ty", "du"], ["on", "er"], ["ona", "sie"]].forEach(([pl, de]) =>
+      qs.push(C(t, { label: "Jak jest po niemiecku?", big: pl }, de, ["ich", "du", "er", "sie"], pl + " = " + de)));
+    const VERB = [
+      ["Ich ___ Anna.", "heißen", "heiße"], ["Wie ___ du?", "heißen", "heißt"], ["Er ___ Kacper.", "heißen", "heißt"],
+      ["Sie ___ Lenka.", "heißen", "heißt"], ["Wie ___ er?", "heißen", "heißt"], ["Ich ___ Max.", "heißen", "heiße"],
+      ["Ich ___ Sandra.", "sein", "bin"], ["Wer ___ du?", "sein", "bist"], ["Er ___ mein Freund.", "sein", "ist"],
+      ["Sie ___ meine Freundin.", "sein", "ist"], ["Ich ___ 10 Jahre alt.", "sein", "bin"], ["Wie alt ___ du?", "sein", "bist"],
+      ["Das ___ Plato, mein Hund.", "sein", "ist"], ["Du ___ mein Freund.", "sein", "bist"]
+    ];
+    VERB.forEach(([s, inf, a], i) => {
+      const o = inf === "heißen" ? ["heiße", "heißt", "heißen", "heiß"] : ["bin", "bist", "ist", "sein"];
+      const why = s.replace("___", a) + (inf === "heißen" ? "  (ich heiße · du/er/sie heißt)" : "  (ich bin · du bist · er/sie ist)");
+      if (i % 2) qs.push(C(t, { label: "Wstaw czasownik", big: s, hint: "(" + inf + ")" }, a, o, why));
+      else qs.push(T(t, { label: "Wpisz właściwą formę", big: s, hint: "(" + inf + ")" }, a, why));
+    });
+    [["___ bist du? – Ich bin Jan.", "Wer"], ["___ heißt du? – Ich heiße Max.", "Wie"], ["___ alt bist du? – Ich bin 10.", "Wie"],
+     ["___ ist das? – Das ist Finn.", "Wer"], ["___ geht's? – Gut, danke!", "Wie"], ["___ ist deine Telefonnummer?", "Wie"]].forEach(([s, a]) =>
+      qs.push(C(t, { label: "Wer czy Wie?", big: s }, a, ["Wer", "Wie"], s.replace("___", a) + "   (wer = kto, wie = jak)")));
+    qs.push(C(t, { label: "Wstaw słowo", big: "Das ist Lea.\nSie ist meine ___.", hint: "👧" }, "Freundin", ["Freund", "Freundin"], "dziewczyna → meine Freundin"));
+    qs.push(C(t, { label: "Wstaw słowo", big: "Das ist Finn.\nEr ist mein ___.", hint: "👦" }, "Freund", ["Freund", "Freundin"], "chłopak → mein Freund"));
+    qs.push(C(t, { label: "Wstaw słowo", big: "Er ist ___ Freund.", hint: "mój" }, "mein", ["mein", "meine"], "mein Freund, meine Freundin"));
+    qs.push(C(t, { label: "Wstaw słowo", big: "Sie ist ___ Freundin.", hint: "moja" }, "meine", ["mein", "meine"], "mein Freund, meine Freundin"));
+    qs.push(C(t, { label: "Która odpowiedź jest poprawna po niemiecku?", emoji: "🙋" }, "Ich heiße Jakob.", ["Heiße Jakob.", "Ich heißt Jakob.", "Ich bin heiße Jakob."], "Po niemiecku nie pomijamy zaimka: Ich heiße Jakob."));
+    return qs;
+  }
+
+  function numDistract(n) {
+    const near = new Set();
+    if (n < 10 && n > 2) near.add(n + 10);
+    if (n > 12 && n < 20) near.add(n - 10);
+    if (n === 2) near.add(20); if (n === 20) near.add(2).add(12); if (n === 12) near.add(2).add(20);
+    if (n === 11) near.add(1); if (n === 10) near.add(20);
+    near.add(n === 20 ? 19 : n + 1); if (n > 0) near.add(n - 1);
+    const pool = shuffle([...near].filter(k => k !== n && k >= 0 && k <= 20));
+    const rest = shuffle([...Array(21).keys()].filter(k => k !== n && !pool.includes(k)));
+    return pool.concat(rest).slice(0, 3);
+  }
+  function phone() {
+    const d = ["0", "1", pick("567"), String(Math.floor(Math.random() * 10))];
+    for (let i = 0; i < 4; i++) d.push(String(Math.floor(Math.random() * 10)));
+    return d;
+  }
+  const fmtPhone = d => d.slice(0, 4).join("") + " " + d.slice(4, 6).join("") + " " + d.slice(6).join("");
+  function makeNumbers() {
+    const t = "num", qs = [];
+    shuffle([...Array(21).keys()]).slice(0, 8).forEach(n =>
+      qs.push(C(t, { label: "Posłuchaj. Jaka to liczba?", audio: NUMS[n], numOpts: true }, String(n), numDistract(n).map(String), n + " = " + NUMS[n])));
+    shuffle([...Array(21).keys()]).slice(0, 8).forEach(n =>
+      qs.push(C(t, { label: "Jak to słowo po niemiecku?", big: String(n) }, NUMS[n], numDistract(n).map(k => NUMS[k]), n + " = " + NUMS[n])));
+    shuffle([6, 7, 12, 16, 17, 20, 5, 15, 11, 13, 3, 8]).slice(0, 5).forEach(n =>
+      qs.push(T(t, { label: "Napisz słowem po niemiecku", big: String(n) }, NUMS[n], n + " = " + NUMS[n])));
+    for (let i = 0; i < 3; i++) {
+      const d = phone(), opts = new Set([fmtPhone(d)]);
+      while (opts.size < 4) { const x = d.slice(); const k = 3 + Math.floor(Math.random() * 5); x[k] = String((+x[k] + 1 + Math.floor(Math.random() * 8)) % 10); opts.add(fmtPhone(x)); }
+      qs.push(C(t, { label: "Posłuchaj: Meine Telefonnummer ist…", audio: "Meine Telefonnummer ist: " + d.map(c => NUMS[+c]).join(", ") + ".", emoji: "📱" }, fmtPhone(d), [...opts].slice(1), "Numer: " + d.map(c => NUMS[+c]).join(" – ")));
+    }
+    shuffle([9, 10, 11, 12, 13, 14]).slice(0, 2).forEach(n =>
+      qs.push(C(t, { label: "Posłuchaj. Ile lat ma to dziecko?", audio: "Ich bin " + NUMS[n] + " Jahre alt.", emoji: "🎂", numOpts: true }, String(n), numDistract(n).map(String), "Ich bin " + NUMS[n] + " Jahre alt. = Mam " + n + " lat.")));
+    for (let i = 0; i < 2; i++) {
+      const a = 1 + Math.floor(Math.random() * 10), b = 1 + Math.floor(Math.random() * 10), c = a + b;
+      qs.push(C(t, { label: "Policz i wybierz słowo", big: NUMS[a] + " + " + NUMS[b] + " = ?" }, NUMS[c], numDistract(c).map(k => NUMS[k]), a + " + " + b + " = " + c + " = " + NUMS[c]));
+    }
+    return qs;
+  }
+
+  function makeSpell() {
+    const t = "abc", qs = [];
+    shuffle(NAMES).slice(0, 8).forEach(n =>
+      qs.push(T(t, { label: "Posłuchaj literowania i wpisz słowo", audio: spellOut(n), slowAudio: true, emoji: "🔤" }, n, n + " = " + lettersOf(n).join("-"))));
+    const CONF = [["E", "I", "A", "Ä"], ["I", "E", "Y", "J"], ["V", "F", "W", "B"], ["W", "V", "B", "U"], ["J", "G", "I", "Y"], ["Z", "C", "S", "X"], ["C", "Z", "S", "K"], ["H", "A", "K", "R"], ["G", "J", "K", "C"], ["Ü", "U", "I", "Y"], ["ß", "S", "Z", "B"]];
+    CONF.forEach(([a, ...d]) =>
+      qs.push(C(t, { label: "Posłuchaj. Jaka to litera?", audio: LETTERS[a][0], numOpts: true }, a, d, a + " czyta się ≈ „" + LETTERS[a][1] + "”")));
+    shuffle(NAMES).slice(0, 4).forEach(n => {
+      const L = lettersOf(n), right = L.join("-");
+      const wrong = new Set();
+      const swaps = { E: "I", I: "E", V: "W", W: "V", J: "G", G: "J", Z: "C", C: "Z", U: "Ü", "Ü": "U", A: "Ä", "Ä": "A", "ß": "SS", S: "Z", O: "Ö", "Ö": "O" };
+      L.forEach((ch, i) => { if (swaps[ch]) { const x = L.slice(); x[i] = swaps[ch]; wrong.add(x.join("-")); } });
+      while (wrong.size < 3) { const x = L.slice(); const i = Math.floor(Math.random() * x.length); x[i] = pick(Object.keys(swaps)); if (x.join("-") !== right) wrong.add(x.join("-")); }
+      qs.push(C(t, { label: "Wie buchstabiert man das?", big: n }, right, [...wrong], n + " = " + right));
+    });
+    return qs;
+  }
+
+  // ================= TEST =================
+  const MIX = { hi: 4, feel: 3, q: 4, gr: 4, num: 3, abc: 2 }; // = 20
+  const modesEl = document.getElementById("modes");
+  let mode = store.get("mode", "all");
+  const full = el("button", "full", "📝 Cały sprawdzian (20 pytań)"); full.dataset.mode = "all"; modesEl.append(full);
+  TOPICS.forEach(tp => { const b = el("button", null, tp.name); b.dataset.mode = tp.id; modesEl.append(b); });
+  const modeBtns = modesEl.querySelectorAll("button");
+  const markModes = () => modeBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  modeBtns.forEach(b => b.onclick = () => { mode = b.dataset.mode; store.set("mode", mode); markModes(); newRound(); });
+  markModes();
+
+  let state = null;
+  function newRound() {
+    let qs;
+    if (mode === "all") {
+      qs = [];
+      TOPICS.forEach(tp => { qs = qs.concat(shuffle(tp.make()).slice(0, MIX[tp.id])); });
+      qs = shuffle(qs);
+    } else {
+      const tp = TOPICS.find(x => x.id === mode) || TOPICS[0];
+      qs = shuffle(tp.make()).slice(0, 10);
+    }
+    state = { qs, i: 0, res: [], wrong: [] };
+    render();
+  }
+  // Powtórka: tylko pytania z błędami, w nowej kolejności i z przetasowanymi odpowiedziami – aż wszystko będzie dobrze
+  function retryRound(list) {
+    const qs = shuffle(list).map(q => q.kind === "choice" ? Object.assign({}, q, { opts: shuffle(q.opts) }) : Object.assign({}, q));
+    state = { qs, i: 0, res: [], wrong: [], retry: true };
+    render();
+    quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const quiz = document.getElementById("quiz");
+  function dotsEl() {
+    const d = el("div", "dots"), N = state.qs.length;
+    for (let i = 0; i < N; i++) { const s = el("span"); if (i < state.res.length) s.className = state.res[i] ? "ok" : "no"; else if (i === state.i) s.className = "now"; d.append(s); }
+    return d;
+  }
+  const norm = s => s.trim().replace(/\s+/g, " ").replace(/[.!?,]+$/, "").toLowerCase();
+
+  function render() {
+    const q = state.qs[state.i], N = state.qs.length;
+    quiz.replaceChildren(dotsEl());
+    const card = el("div", "q");
+    card.append(el("div", "kind", (state.retry ? "🔁 Powtórka · " : "") + (state.i + 1) + " / " + N + " · " + topicName(q.topic)));
+    if (q.emoji) card.append(el("div", "emoji", q.emoji));
+    card.append(el("div", "label", q.label));
+    if (q.big) card.append(el("div", "big" + (q.dlg ? " dlg" : ""), q.big));
+    if (q.hint) card.append(el("div", "hint", q.hint));
+    if (q.audio) {
+      const r0 = q.slowAudio ? 0.6 : rate;
+      const p = el("button", "play", "🔊"); p.setAttribute("aria-label", "Odtwórz"); p.onclick = () => speak(q.audio, p, r0);
+      const slow = el("button", "slow", "🐢 wolniej"); slow.onclick = () => speak(q.audio, p, 0.45);
+      card.append(p, slow);
+      speak(q.audio, p, r0);
+    }
+    const fb = el("div", "feedback");
+    const next = el("button", "big-btn", state.i === N - 1 ? "Wynik →" : "Dalej →"); next.hidden = true;
+    next.onclick = () => { state.i++; state.i >= N ? result() : render(); };
+    function finish(ok, given) {
+      state.res.push(ok);
+      if (ok) { ding(); fb.textContent = pick(["Super!", "Brawo!", "Sehr gut!", "Toll!", "Prima!"]); fb.className = "feedback ok"; }
+      else { bonk(); fb.textContent = "Nie tym razem"; fb.className = "feedback no"; state.wrong.push({ q, given }); }
+      const w = el("div", "why"); w.append(el("b", null, q.answer), el("div", null, q.why)); card.append(w);
+      next.hidden = false; next.focus({ preventScroll: true });
+    }
+    if (q.kind === "choice") {
+      const long = q.opts.some(o => o.length > 14) && !q.numOpts;
+      const box = el("div", "opts" + (long ? " one" : ""));
+      q.opts.forEach(o => {
+        const b = el("button", "opt" + (q.plOpts ? " pl" : ""), o);
+        b.onclick = () => {
+          box.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === q.answer) x.classList.add("show-ok"); });
+          const ok = o === q.answer; b.classList.add(ok ? "picked-ok" : "picked-bad"); finish(ok, o);
+        };
+        box.append(b);
+      });
+      card.append(box);
+    } else {
+      const wrap = el("div", "type"); wrap.style.width = "100%";
+      const inp = el("input"); inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "off"); inp.setAttribute("spellcheck", "false"); inp.setAttribute("aria-label", "Odpowiedź");
+      const keys = el("div", "keys");
+      ["ä", "ö", "ü", "ß"].forEach(k => { const b = el("button", null, k); b.onclick = () => { const p = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, p) + k + inp.value.slice(inp.selectionEnd ?? p); inp.focus(); inp.setSelectionRange(p + 1, p + 1); }; keys.append(b); });
+      const check = el("button", "big-btn", "Sprawdź");
+      const go = () => {
+        if (!inp.value.trim()) { inp.focus(); return; }
+        const ok = q.accept.some(a => norm(a) === norm(inp.value));
+        inp.disabled = true; inp.classList.add(ok ? "ok" : "bad"); check.hidden = true; keys.hidden = true;
+        if (!ok && /ss/.test(norm(inp.value)) && norm(inp.value).replace(/ss/g, "ß") === norm(q.answer) && !/ss!$/.test(q.why)) q.why += " Pamiętaj: ß, nie ss!";
+        finish(ok, inp.value);
+      };
+      check.onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
+      wrap.append(inp, keys, check); card.append(wrap);
+      setTimeout(() => inp.focus({ preventScroll: true }), 60);
+    }
+    card.append(fb);
+    quiz.append(card, next);
+  }
+
+  function grade(p) { return p === 100 ? "6 (celujący)" : p >= 90 ? "5 (bardzo dobry)" : p >= 75 ? "4 (dobry)" : p >= 50 ? "3 (dostateczny)" : p >= 30 ? "2 (dopuszczający)" : "1 (niedostateczny)"; }
+  function result() {
+    const N = state.qs.length, score = state.res.filter(Boolean).length, pct = Math.round(score * 100 / N);
+    const retry = !!state.retry, full = mode === "all" && !retry;
+    let best = 0;
+    if (!retry) { const k = "best-" + mode; best = Math.max(store.get(k, 0), score); store.set(k, best); }
+    quiz.replaceChildren();
+    const r = el("div", "q result");
+    if (retry) r.append(el("div", "kind", "🔁 Powtórka błędów"));
+    r.append(el("div", "score", score + " / " + N));
+    if (full) r.append(el("div", "grade", "Ocena ≈ " + grade(pct)));
+    r.append(el("div", "msg",
+      retry ? (score === N ? "Wszystkie błędy poprawione! 🎉" : "Coraz lepiej! Jeszcze raz te, które nie wyszły 💪")
+            : pct === 100 ? "Perfekt! 🏆" : pct >= 80 ? "Sehr gut! ⭐" : pct >= 50 ? "Gut! Popraw błędy 👇" : "Zajrzyj do ściągi i popraw błędy 🙂"));
+    if (full) {
+      const bt = el("div", "bytopic");
+      TOPICS.forEach(tp => {
+        const idx = state.qs.map((q, i) => q.topic === tp.id ? i : -1).filter(i => i >= 0);
+        const ok = idx.filter(i => state.res[i]).length;
+        const row = el("div"); row.append(el("span", null, tp.name), el("span", null, ok + " / " + idx.length + (ok < idx.length ? " ⚠️" : " ✅"))); bt.append(row);
+      });
+      r.append(bt);
+    }
+    if (state.wrong.length) {
+      const rev = el("div", "review"); rev.append(el("div", "kind", "Do powtórki"));
+      state.wrong.forEach(({ q, given }) => {
+        const row = el("div", "rv");
+        row.append(el("div", "qq", (q.emoji ? q.emoji + " " : "") + q.label + (q.big ? " " + q.big.replace(/\n/g, " ") : "") + (q.audio && !q.big ? " 🔊" : "")));
+        row.append(el("div", null, "Twoja odpowiedź: " + given));
+        const good = el("div"); good.append(el("b", null, q.answer)); row.append(good);
+        rev.append(row);
+      });
+      r.append(rev);
+    }
+    if (!retry) r.append(el("p", "note", "Najlepszy wynik w tym trybie: " + best + " / " + N + (full ? ". Ocena jest tylko orientacyjna." : "")));
+    quiz.append(r);
+    const wrongQs = state.wrong.map(w => w.q);
+    if (wrongQs.length) {
+      const fix = el("button", "big-btn", "🔁 Powtórz błędy (" + wrongQs.length + ")"); fix.onclick = () => retryRound(wrongQs);
+      quiz.append(fix);
+    }
+    const again = el("button", "big-btn" + (wrongQs.length ? " ghost" : ""), "Nowy zestaw pytań"); again.onclick = newRound;
+    const learn = el("button", "big-btn ghost", "Ściąga"); learn.onclick = () => showTab("learn");
+    quiz.append(again, learn);
+  }
+
+  // ================= tabs =================
+  const tabL = document.getElementById("tab-learn"), tabT = document.getElementById("tab-test");
+  const secL = document.getElementById("learn"), secT = document.getElementById("test");
+  function showTab(name) {
+    const t = name === "test";
+    tabT.setAttribute("aria-selected", t); tabL.setAttribute("aria-selected", !t);
+    secT.hidden = !t; secL.hidden = t; secT.style.display = t ? "flex" : "";
+    store.set("tab", name);
+    if (t && !state) newRound();
+    if (!t && synth) synth.cancel();
+  }
+  tabL.onclick = () => showTab("learn"); tabT.onclick = () => showTab("test");
+  showTab(store.get("tab", "learn"));
+})();
+</script>
+</body>
+</html>
